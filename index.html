@@ -4,1027 +4,1245 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>استراحة مُلهمة | INSPIRING BREAK</title>
-  <!-- استدعاء Tailwind CSS للتنسيق العصري المتجاوب -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- استدعاء خطوط جوجل العربية الراقية (Tajawal & Amiri) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-
   <style>
+    /* =====================================================================
+       الهوية البصرية ونظام التصميم المتكامل (بدون أي مكتبات خارجية)
+       ===================================================================== */
     :root {
-      --pastel-pink: #FADADD;
-      --light-lavender: #E6E6FA;
-      --ivory-white: #FAF8F5;
-      --calm-beige: #F5F5DC;
-      --soft-gold: #D4AF37;
-      --deep-plum: #7A495C;
+      --pink-soft: #FDECEF;
+      --pink-petal: #F7D6E0;
+      --lavender-soft: #F3E8FF;
+      --lavender-mist: #E9D8FD;
+      --ivory: #FFFDF9;
+      --beige-calm: #FAF4EC;
+      --gold-accent: #C59B27;
+      --gold-light: #E6C875;
+      --ink-dark: #2D242B;
+      --ink-muted: #5A4A55;
+      --plum-deep: #6E3B52;
+      --purple-deep: #553C7B;
+      --white: #FFFFFF;
+      --border-soft: rgba(197, 155, 39, 0.28);
+      --shadow-soft: 0 10px 28px -10px rgba(110, 59, 82, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-main: 'Segoe UI', Tahoma, Arial, 'Noto Sans Arabic', sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
     }
 
-    body {
-      font-family: 'Tajawal', sans-serif;
-      background-color: var(--ivory-white);
-      color: #2D2629;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: var(--font-main);
+      background-color: var(--ivory);
+      color: var(--ink-dark);
+      line-height: 1.65;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .font-amiri {
-      font-family: 'Amiri', serif;
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
     }
 
-    /* بطاقات زجاجية ناعمة بلمسة ذهبية */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      box-shadow: 0 12px 32px -10px rgba(157, 92, 99, 0.12);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
-    .glass-card:hover {
-      box-shadow: 0 16px 36px -8px rgba(157, 92, 99, 0.18);
+    button:active {
+      transform: scale(0.98);
     }
 
-    /* حركة طفو ثلاثية الأبعاد ناعمة للعناصر الزخرفية */
-    @keyframes float3D {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
       }
-      50% {
-        transform: translateY(-9px) rotate(2.5deg);
+    }
+
+    /* البطاقات والأسطح */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 26px;
       }
     }
 
-    .animate-float-3d {
-      animation: float3D 5s ease-in-out infinite;
+    .card-soft {
+      background: var(--beige-calm);
+      border: 1px solid rgba(197, 155, 39, 0.22);
+      border-radius: var(--radius-md);
+      padding: 16px;
     }
 
-    /* حركة ظهور سلسة للصفحات */
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
+    /* الشارات والعناوين */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--pink-soft);
+      color: var(--plum-deep);
+      border: 1px solid var(--pink-petal);
+    }
+
+    .pill-gold {
+      background: #FDF7E4;
+      color: #7D5A08;
+      border-color: var(--gold-light);
+    }
+
+    .pill-purple {
+      background: var(--lavender-soft);
+      color: var(--purple-deep);
+      border-color: var(--lavender-mist);
+    }
+
+    /* الأزرار */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--plum-deep), var(--purple-deep));
+      box-shadow: 0 8px 20px -6px rgba(110, 59, 82, 0.45);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      background: var(--white);
+      border: 1px solid var(--gold-light);
+    }
+
+    .btn-secondary:hover {
+      background: #FDF8EC;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #1E8E5A;
+    }
+
+    .btn-whatsapp:hover {
+      background: #177449;
+    }
+
+    /* الحقول والنماذج */
+    .input-field, .select-field, .textarea-field {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #DDD2D8;
+      background: var(--white);
+      color: var(--ink-dark);
+      font-size: 14px;
+    }
+
+    .input-field:focus, .select-field:focus, .textarea-field:focus {
+      outline: none;
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.16);
+    }
+
+    /* الشبكات */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* الهيدر */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--pink-petal);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 72px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pink-petal), var(--lavender-mist), var(--beige-calm));
+      border: 1px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--plum-deep);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .page-enter {
-      animation: fadeSlideIn 0.35s ease-out forwards;
-    }
-
-    /* تنسيقات الطباعة وحفظ PDF */
-    @media print {
-      .no-print {
+      .mobile-toggle-btn {
         display: none !important;
       }
-      body {
-        background: #ffffff !important;
+    }
+
+    .nav-link {
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .nav-link:hover {
+      background: var(--pink-soft);
+      color: var(--ink-dark);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(135deg, var(--pink-soft), var(--lavender-soft));
+      color: var(--plum-deep);
+      border: 1px solid var(--pink-petal);
+    }
+
+    .mobile-drawer {
+      background: var(--white);
+      border-bottom: 1px solid var(--pink-petal);
+      padding: 12px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.hidden {
+      display: none;
+    }
+
+    /* بانر الصفحة الرئيسية */
+    .hero-box {
+      background: linear-gradient(135deg, rgba(253, 236, 239, 0.85), rgba(243, 232, 255, 0.78), rgba(250, 244, 236, 0.95));
+      border: 1px solid var(--gold-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 768px) {
+      .hero-box {
+        padding: 40px;
       }
-      .print-certificate, .print-week {
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.65fr 1fr;
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .float-anim {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    /* إشعار التوست */
+    #toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: auto;
+      max-width: 92vw;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: var(--white);
+      color: var(--ink-dark);
+      border: 1px solid var(--gold-accent);
+      box-shadow: 0 12px 28px rgba(45, 36, 43, 0.2);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-item.error {
+      background: #FFF1F2;
+      color: #9F1239;
+      border-color: #FDA4AF;
+    }
+
+    /* التذييل */
+    .site-footer {
+      background: var(--white);
+      border-top: 1px solid var(--pink-petal);
+      padding: 24px 0;
+      margin-top: 48px;
+    }
+
+    .page-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .printable-box {
         box-shadow: none !important;
-        border: 3px double #D4AF37 !important;
-        margin: 0 !important;
-        width: 100% !important;
+        border: 3px double var(--gold-accent) !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-rose-200 selection:text-rose-900">
+<body>
 
-  <!-- إشعار تفاعلي لطيف (بديل alert) -->
-  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none no-print"></div>
+  <!-- حاوية الإشعارات الفورية -->
+  <div id="toast-box" class="no-print"></div>
 
-  <!-- ===================================================================== -->
-  <!-- الشريط العلوي والتنقل (Header & Navigation) -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-xs no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-20">
-        <!-- الشعار واسم المنصة -->
-        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group focus:outline-none">
-          <div class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-[#FADADD] via-[#E6E6FA] to-[#F5F5DC] border border-[#D4AF37]/50 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-            <!-- أيقونة SVG ريشة وإلهام -->
-            <svg class="w-6 h-6 text-[#8E4A65]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
-              <line x1="16" y1="8" x2="2" y2="22"></line>
-              <line x1="17.5" y1="15" x2="9" y2="15"></line>
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-lg md:text-xl font-extrabold bg-gradient-to-l from-[#8E4A65] via-[#6B5B95] to-[#B8860B] bg-clip-text text-transparent">
-                استراحة مُلهمة
-              </span>
-              <span class="hidden sm:inline-block text-[10px] tracking-widest font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                INSPIRING BREAK
-              </span>
-            </div>
-            <p id="header-slogan" class="text-[11px] md:text-xs text-stone-500 font-medium">
-              استراحة قصيرة.. وأثر يلهم رحلة العطاء.
-            </p>
-          </div>
+  <!-- =====================================================================
+       1. الهيدر العلوي والتنقل
+       ===================================================================== -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <button type="button" class="brand-btn" onclick="goPage('home')">
+        <div class="brand-logo" aria-hidden="true">🌸</div>
+        <div>
+          <div class="brand-title">استراحة مُلهمة <span style="font-size:11px; color:var(--gold-accent); font-weight:800;">| INSPIRING BREAK</span></div>
+          <div id="ui-slogan" class="brand-sub">استراحة قصيرة.. وأثر يلهم رحلة العطاء.</div>
+        </div>
+      </button>
+
+      <nav id="desktop-nav" class="desktop-nav" aria-label="التنقل الرئيسي"></nav>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="btn-secondary" style="padding:8px 12px;" onclick="copySiteLink()" title="نسخ رابط المنصة">
+          <span>🔗</span>
+          <span style="display:none;" class="sm-show">نسخ الرابط</span>
         </button>
 
-        <!-- قائمة التنقل لسطح المكتب -->
-        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5"></nav>
+        <button type="button" class="btn-secondary" style="padding:8px 12px; background:var(--beige-calm);" onclick="goPage('admin')">
+          <span>🔐</span>
+          <span>لوحة الإدارة</span>
+        </button>
 
-        <!-- أزرار سريعة: مشاركة + لوحة الإدارة + قائمة الجوال -->
-        <div class="flex items-center gap-2">
-          <button onclick="copyPlatformLink()" title="نسخ رابط المنصة" class="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/70 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-          </button>
-
-          <button onclick="navigateTo('admin')" id="admin-nav-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-[#FAF8F5] hover:bg-amber-50 text-stone-700 border border-amber-300/70 transition">
-            <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <span class="hidden sm:inline">لوحة الإدارة</span>
-          </button>
-
-          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-purple-50 text-purple-800 border border-purple-200/70" aria-label="القائمة">
-            <svg id="mobile-menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
-        </div>
+        <button type="button" class="btn-secondary mobile-toggle-btn" style="padding:8px 12px;" onclick="toggleMobileDrawer()" aria-label="القائمة">
+          ☰
+        </button>
       </div>
     </div>
 
-    <!-- القائمة المنسدلة للجوال -->
-    <div id="mobile-nav" class="hidden lg:hidden bg-white border-t border-rose-100 px-4 py-3 space-y-1.5 shadow-lg"></div>
+    <div id="mobile-drawer" class="mobile-drawer hidden"></div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- حاوية المحتوى الرئيسي المتغير (Main App Viewport) -->
-  <!-- ===================================================================== -->
-  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10"></main>
+  <!-- =====================================================================
+       2. منطقة المحتوى الرئيسية (تُعرض فوراً دون انتظار أي مكتبة خارجية)
+       ===================================================================== -->
+  <main id="main-content" class="container" style="padding-top:24px; padding-bottom:24px; flex:1;"></main>
 
-  <!-- ===================================================================== -->
-  <!-- التذييل الرسمي للمنصة (Footer) -->
-  <!-- ===================================================================== -->
-  <footer class="bg-white border-t border-rose-100 mt-12 py-8 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
+  <!-- =====================================================================
+       3. التذييل الرسمي
+       ===================================================================== -->
+  <footer class="site-footer no-print">
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
       <div>
-        <p class="font-extrabold text-stone-800 text-sm">
+        <p style="font-size:14px; font-weight:800; color:var(--ink-dark);">
           استراحة مُلهمة (INSPIRING BREAK) — استراحة قصيرة.. وأثر يلهم رحلة العطاء.
         </p>
-        <p class="text-xs text-stone-500 mt-1">
+        <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">
           إدارة تعليم جدة • الطفولة المبكرة بالابتدائية السابعة والثمانون • مديرة المدرسة: أ. إيمان محمد حكيم
         </p>
       </div>
-      <div class="text-xs text-stone-500">
-        إعداد وتنفيذ: <span class="font-bold text-[#8E4A65]">أ. عزيزة فارس العمري</span> (وكيلة الشؤون التعليمية)
+      <div style="font-size:12px; color:var(--ink-muted);">
+        إعداد وتنفيذ: <strong style="color:var(--plum-deep);">أ. عزيزة فارس العمري</strong> (وكيلة الشؤون التعليمية)
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- منطق التطبيق والبيانات المتكاملة (Vanilla JavaScript) -->
-  <!-- ===================================================================== -->
+  <!-- =====================================================================
+       4. البيانات والمنطق التفاعلي الكامل (Vanilla JavaScript)
+       ===================================================================== -->
   <script>
-    // 1. البيانات الافتراضية الكاملة (4 أسابيع كاملة + الأقسام الستة + التحديات)
-    const DEFAULT_PLATFORM_DATA = {
-      settings: {
-        platformName: 'استراحة مُلهمة',
-        platformEn: 'INSPIRING BREAK',
-        slogan: 'استراحة قصيرة.. وأثر يلهم رحلة العطاء.',
-        welcomeHeadline: 'أهلاً بكِ في مساحتكِ الصغيرة للتجديد والإلهام.',
-        welcomeMessage: 'أهلاً بكِ في استراحة مُلهمة.. هنا نمنح العقل فرصة للتجدد، والفكر مساحة للإبداع، والروح لحظة من الإيجابية.',
-        motivationalQuotes: [
-          'أنتِ لا تعلّمين درساً فحسب، أنتِ تزرعين بذرة أملٍ في قلب كل طفلة ستزهر مستقبلاً مشرقاً.',
-          'استراحتكِ القصيرة اليوم هي وقودكِ لعطاءٍ أجمل وأكثر هدوءاً وإبداعاً غداً.',
-          'كل ابتسامة تمنحينها لطالباتكِ هي رسالة طمأنينة تبقى في ذاكرتهن مدى الحياة.',
-          'المعلمة المُلهمة هي التي تتجدد بالمعرفة، وتعتني بروحها كما تعتني بعقول طالباتها.'
-        ],
-        officialInfo: {
-          administration: 'إدارة تعليم جدة',
-          school: 'الطفولة المبكرة بالابتدائية السابعة والثمانون',
-          principal: 'إيمان محمد حكيم',
-          creator: 'عزيزة فارس العمري',
-          role: 'وكيلة الشؤون التعليمية',
-          target: 'معلمات المدرسة',
-          duration: 'فصل دراسي قابل للتجديد'
+    (function () {
+      const STORAGE_KEY = 'inspiring_break_v2_data';
+      const USER_KEY = 'inspiring_break_v2_user';
+
+      const INITIAL_DATA = {
+        settings: {
+          platformName: 'استراحة مُلهمة',
+          platformEn: 'INSPIRING BREAK',
+          slogan: 'استراحة قصيرة.. وأثر يلهم رحلة العطاء.',
+          welcomeBadge: 'أهلاً بكِ في مساحتكِ الصغيرة للتجديد والإلهام.',
+          welcomeText: 'أهلاً بكِ في استراحة مُلهمة.. هنا نمنح العقل فرصة للتجدد، والفكر مساحة للإبداع، والروح لحظة من الإيجابية.',
+          quotes: [
+            'أنتِ لا تعلّمين درساً فحسب، أنتِ تزرعين بذرة أملٍ في قلب كل طفلة ستزهر مستقبلاً مشرقاً.',
+            'استراحتكِ القصيرة اليوم هي وقودكِ لعطاءٍ أجمل وأكثر هدوءاً وإبداعاً غداً.',
+            'كل ابتسامة تمنحينها لطالباتكِ هي رسالة طمأنينة تبقى في ذاكرتهن مدى الحياة.',
+            'المعلمة المُلهمة هي التي تتجدد بالمعرفة، وتعتني بروحها كما تعتني بعقول طالباتها.'
+          ],
+          official: {
+            administration: 'إدارة تعليم جدة',
+            school: 'الطفولة المبكرة بالابتدائية السابعة والثمانون',
+            principal: 'إيمان محمد حكيم',
+            creator: 'عزيزة فارس العمري',
+            role: 'وكيلة الشؤون التعليمية',
+            target: 'معلمات المدرسة',
+            duration: 'فصل دراسي قابل للتجديد'
+          },
+          adminPass: '2026'
         },
-        adminPassword: '2026'
-      },
-      weeks: [
-        {
-          id: 'week-1',
-          number: 1,
-          title: 'بداية مُلهمة',
-          dateLabel: 'الأسبوع الأول',
-          published: true,
-          archived: false,
-          likes: 28,
-          openingText: 'مع إشراقة بداية جديدة، نفتح معاً نافذة من الهدوء والبهجة. تذكري دائماً أن خطواتكِ الصغيرة داخل الفصل تصنع أثراً عظيماً في بناء جيل واثق ومبدع.',
-          culture: {
-            category: 'حقائق علمية',
-            title: 'دماغ الطفل والفضول المعرفي',
-            content: 'هل تعلمين أن دماغ الطفل في مرحلة الطفولة المبكرة يكوّن أكثر من مليون وصلة عصبية جديدة في الثانية الواحدة؟ وأن التفاعل العاطفي الإيجابي من المعلمة يعزز سرعة التعلم والذاكرة طويلة المدى!'
-          },
-          entertainment: {
-            type: 'لغز الأسبوع',
-            question: 'شيءٌ كلما أخذتِ منه كَبُر، وكلما أضفتِ إليه صَغُر.. فما هو؟',
-            options: ['الحفرة', 'العمر', 'الشمعة', 'السحابة'],
-            correctIndex: 0,
-            explanation: 'أحسنتِ! الحفرة كلما أخذنا منها التراب اتسعت وكبرت.'
-          },
-          pedagogy: {
-            title: 'استراتيجية "بطاقة الدخول الصباحية"',
-            method: 'استقبلي طالباتكِ عند باب الفصل بلوحة رموز تعبيرية (ابتسامة، تحية باليد، قلب)، واطلبي من كل طفلة اختيار طريقتها المفضلة للتحية؛ مما يرفع الأمان النفسي والانتماء منذ اللحظة الأولى.'
-          },
-          devTool: {
-            name: 'منصة Wordwall التفاعلية',
-            description: 'أداة رائعة لتصميم ألعاب تعليمية ومسابقات تفاعلية خلال دقائق معدودة تناسب مرحلة الطفولة المبكرة.',
-            url: 'https://wordwall.net/ar'
-          },
-          motivation: 'بدايتكِ الهادئة والمبتسمة هي سرّ يوم دراسي مليء بالحب والإنجاز.'
-        },
-        {
-          id: 'week-2',
-          number: 2,
-          title: 'اكتشفي معلومة',
-          dateLabel: 'الأسبوع الثاني',
-          published: true,
-          archived: false,
-          likes: 34,
-          openingText: 'الفضول هو مفتاح كل اكتشاف جميل! في هذا الأسبوع نأخذكِ في جولة معرفية لطيفة تغذي شغفكِ وتمنحكِ أفكاراً متجددة لبيئتكِ الصفية.',
-          culture: {
-            category: 'هل تعلمين؟',
-            title: 'تأثير الألوان الهادئة على الذاكرة',
-            content: 'تشير دراسات علم النفس التربوي إلى أن استخدام لمسات خفيفة من اللون الأصفر أو الذهبي في البطاقات التعليمية يحفز الانتباه وينشط الذاكرة البصرية لدى المتعلمات دون إجهاد العين.'
-          },
-          entertainment: {
-            type: 'تحدي سرعة البديهة',
-            question: 'إذا كان لديكِ 3 تفاحات وأخذتِ منها تفاحتين، فكم تفاحة أصبحت معكِ؟',
-            options: ['تفاحة واحدة', 'تفاحتان', 'ثلاث تفاحات', 'لا شيء'],
-            correctIndex: 1,
-            explanation: 'رائعة! لأنكِ أخذتِ تفاحتين، فأنتِ تملكين الآن التفاحتين اللتين أخذتِهما!'
-          },
-          pedagogy: {
-            title: 'استراتيجية "الدقيقة الواحدة للتلخيص"',
-            method: 'في نهاية الحصة، اطلبي من الطالبات رسم أو ذكر كلمة واحدة تعبر عن أجمل ما تعلمنه اليوم. تساعد هذه الخطوة على تثبيت المعلومة وتقييم الفهم بسرعة.'
-          },
-          devTool: {
-            name: 'تطبيق Canva للتصميم التعليمي',
-            description: 'قوالب جاهزة ومجانية للمعلمات لتصميم شهادات الشكر، البطاقات الصفية، والعروض التقديمية بلمسة أنثوية جذابة.',
-            url: 'https://www.canva.com/ar_eg/'
-          },
-          motivation: 'كل معلومة جديدة تكتسبينها اليوم تفتح أمامكِ باباً جديداً للإبداع غداً.'
-        },
-        {
-          id: 'week-3',
-          number: 3,
-          title: 'فكري وأبدعي',
-          dateLabel: 'الأسبوع الثالث',
-          published: true,
-          archived: false,
-          likes: 31,
-          openingText: 'الإبداع لا يحتاج إلى إمكانات معقدة، بل يحتاج إلى نظرة مختلفة للأشياء البسيطة. استمتعي هذا الأسبوع بمساحة تحفز خيالكِ التربوي.',
-          culture: {
-            category: 'معلومات تاريخية وثقافية',
-            title: 'أول جامعة في التاريخ أسستها امرأة',
-            content: 'هل تعلمين أن جامعة القرويين في مدينة فاس، التي تُعد أقدم جامعة مستمرة في العالم وفق اليونسكو، أسستها فاطمة الفهرية عام 859م لتكون منارة للعلم والمعرفة؟'
-          },
-          entertainment: {
-            type: 'اختبري ذكاءك',
-            question: 'ما الكلمة التي يبطل معناها إذا نطقنا بها؟',
-            options: ['السر', 'الصمت', 'الهمس', 'الخيال'],
-            correctIndex: 1,
-            explanation: 'إجابة ذكية! الصمت يبطل بمجرد النطق به.'
-          },
-          pedagogy: {
-            title: 'ركن "صندوق المفاجآت التربوي"',
-            method: 'ضعي مجسماً أو بطاقة داخل صندوق مغلق مرتبط بموضوع الدرس، وامنحي الطالبات 3 تلميحات لاكتشاف ما بداخله؛ أسلوب يرفع الحماس والتفكير الاستنتاجي.'
-          },
-          devTool: {
-            name: 'منصة Padlet للحوائط التفاعلية',
-            description: 'مساحة رقمية تشاركية لجمع إبداعات الطالبات أو تبادل الأفكار والملفات بين المعلمات بسهولة تامة.',
-            url: 'https://ar.padlet.com/'
-          },
-          motivation: 'لمستكِ الإبداعية البسيطة تحوّل الدرس العادي إلى ذكرى لا تُنسى.'
-        },
-        {
-          id: 'week-4',
-          number: 4,
-          title: 'معلمة تتطور',
-          dateLabel: 'الأسبوع الرابع',
-          published: true,
-          archived: false,
-          likes: 42,
-          openingText: 'التطور المستمر رحلة هادئة نخطوها بحب نحو التميز. خصصي لنفسكِ هذه الدقائق لتكتشفي أدوات ذكية تختصر وقتكِ وتضاعف أثركِ.',
-          culture: {
-            category: 'معلومات تربوية',
-            title: 'قاعدة الـ 15 دقيقة للتعلم الذاتي',
-            content: 'تخصيص 15 دقيقة فقط يومياً للقراءة أو تعلم مهارة رقمية جديدة يعادل أكثر من 90 ساعة من التطوير المهني سنوياً دون أي ضغط على جدولكِ اليومي!'
-          },
-          entertainment: {
-            type: 'ألغاز ذهنية',
-            question: 'أنا ابن الماء، ولكن إذا وُضعتُ في الماء أموت.. فمن أنا؟',
-            options: ['الثلج', 'الملح', 'السفينة', 'السمكة'],
-            correctIndex: 0,
-            explanation: 'مبدعة! الثلج يتكون من الماء، وإذا وُضع في الماء ذاب واختفى.'
-          },
-          pedagogy: {
-            title: 'استراتيجية "التعزيز بالبطاقات الذهبية"',
-            method: 'امنحي بطاقة تقدير رمزية للطالبة التي تساعد زميلتها أو تحافظ على هدوء المجموعة؛ لتعزيز القيم السلوكية الإيجابية إلى جانب التفوق الدراسي.'
-          },
-          devTool: {
-            name: 'أداة Gamma للعروض الذكية',
-            description: 'أنشئي عروضاً تقديمية تربوية متكاملة ومنسقة بالذكاء الاصطناعي خلال ثوانٍ بمجرد كتابة عنوان الدرس.',
-            url: 'https://gamma.app/'
-          },
-          motivation: 'استثماركِ في تطوير ذاتكِ هو أجمل هدية تقدمينها لمستقبلكِ المهني.'
-        }
-      ],
-      sections: {
-        culture: [
+        weeks: [
           {
-            id: 'cul-1',
-            category: 'هل تعلمين؟',
-            title: 'قوة القراءة الجهرية للأطفال',
-            text: 'القراءة الجهرية لمدة 10 دقائق يومياً لطالبات الطفولة المبكرة تزيد حصيلتهن اللغوية بأكثر من 300 ألف كلمة سنوياً وتنمي الخيال العاطفي.',
-            question: 'كم دقيقة يومياً تكفي لإحداث فرق كبير في الحصيلة اللغوية للطفل عند القراءة الجهرية؟',
-            answer: '10 دقائق فقط يومياً من القراءة التفاعلية المعبرة.'
+            id: 'week-1',
+            number: 1,
+            label: 'الأسبوع الأول',
+            title: 'بداية مُلهمة',
+            published: true,
+            archived: false,
+            likes: 28,
+            opening: 'مع إشراقة بداية جديدة، نفتح معاً نافذة من الهدوء والبهجة. تذكري دائماً أن خطواتكِ الصغيرة داخل الفصل تصنع أثراً عظيماً في بناء جيل واثق ومبدع.',
+            cultureCategory: 'حقائق علمية',
+            cultureTitle: 'دماغ الطفل والفضول المعرفي',
+            cultureBody: 'هل تعلمين أن دماغ الطفل في مرحلة الطفولة المبكرة يكوّن أكثر من مليون وصلة عصبية جديدة في الثانية الواحدة؟ وأن التفاعل العاطفي الإيجابي من المعلمة يعزز سرعة التعلم والذاكرة طويلة المدى.',
+            entType: 'لغز الأسبوع',
+            entQuestion: 'شيءٌ كلما أخذتِ منه كَبُر، وكلما أضفتِ إليه صَغُر.. فما هو؟',
+            entOptions: ['الحفرة', 'العمر', 'الشمعة', 'السحابة'],
+            entCorrect: 0,
+            entFeedback: 'أحسنتِ! الحفرة كلما أخذنا منها التراب اتسعت وكبرت.',
+            pedTitle: 'استراتيجية «بطاقة الدخول الصباحية»',
+            pedBody: 'استقبلي طالباتكِ عند باب الفصل بلوحة رموز تعبيرية (ابتسامة، تحية باليد، قلب)، واطلبي من كل طفلة اختيار طريقتها المفضلة للتحية؛ مما يرفع الأمان النفسي والانتماء منذ اللحظة الأولى.',
+            toolName: 'منصة Wordwall التفاعلية',
+            toolDesc: 'أداة سهلة لتصميم ألعاب تعليمية ومسابقات تفاعلية خلال دقائق تناسب مرحلة الطفولة المبكرة.',
+            toolUrl: 'https://wordwall.net/ar',
+            motivation: 'بدايتكِ الهادئة والمبتسمة هي سرّ يوم دراسي مليء بالحب والإنجاز.'
           },
           {
-            id: 'cul-2',
-            category: 'حقائق علمية',
-            title: 'الضحك والابتسامة في بيئة العمل',
-            text: 'الابتسامة الصادقة تحفز الدماغ على إفراز هرموني الدوبامين والسيروتونين، مما يخفض التوتر فوراً وينقل عدوى الإيجابية إلى المحيطين.',
-            question: 'ما الهرمونات التي يفرزها الدماغ عند الابتسام لتقليل التوتر؟',
-            answer: 'هرمونا الدوبامين والسيروتونين المسؤولان عن السعادة والهدوء.'
+            id: 'week-2',
+            number: 2,
+            label: 'الأسبوع الثاني',
+            title: 'اكتشفي معلومة',
+            published: true,
+            archived: false,
+            likes: 34,
+            opening: 'الفضول هو مفتاح كل اكتشاف جميل! في هذا الأسبوع نأخذكِ في جولة معرفية لطيفة تغذي شغفكِ وتمنحكِ أفكاراً متجددة لبيئتكِ الصفية.',
+            cultureCategory: 'هل تعلمين؟',
+            cultureTitle: 'تأثير الألوان الهادئة على الذاكرة',
+            cultureBody: 'تشير دراسات علم النفس التربوي إلى أن استخدام لمسات خفيفة من اللون الأصفر أو الذهبي في البطاقات التعليمية يحفز الانتباه وينشط الذاكرة البصرية لدى المتعلمات دون إجهاد العين.',
+            entType: 'تحدي سرعة البديهة',
+            entQuestion: 'إذا كان لديكِ 3 تفاحات وأخذتِ منها تفاحتين، فكم تفاحة أصبحت معكِ؟',
+            entOptions: ['تفاحة واحدة', 'تفاحتان', 'ثلاث تفاحات', 'لا شيء'],
+            entCorrect: 1,
+            entFeedback: 'رائعة! لأنكِ أخذتِ تفاحتين، فأنتِ تملكين الآن التفاحتين اللتين أخذتِهما.',
+            pedTitle: 'استراتيجية «الدقيقة الواحدة للتلخيص»',
+            pedBody: 'في نهاية الحصة، اطلبي من الطالبات رسم أو ذكر كلمة واحدة تعبر عن أجمل ما تعلمنه اليوم؛ مما يساعد على تثبيت المعلومة وتقييم الفهم بيسر.',
+            toolName: 'تطبيق Canva للتصميم التعليمي',
+            toolDesc: 'قوالب جاهزة ومجانية للمعلمات لتصميم شهادات الشكر، البطاقات الصفية، والعروض التقديمية بلمسة أنثوية جذابة.',
+            toolUrl: 'https://www.canva.com/ar_eg/',
+            motivation: 'كل معلومة جديدة تكتسبينها اليوم تفتح أمامكِ باباً جديداً للإبداع غداً.'
           },
           {
-            id: 'cul-3',
-            category: 'معلومات تربوية',
-            title: 'التعلم باللعب في الطفولة المبكرة',
-            text: 'اللعب الموجه ليس ترفيهاً فحسب، بل هو اللغة الطبيعية التي يبني بها الطفل مفاهيمه الرياضية واللغوية والاجتماعية بعمق.',
-            question: 'لماذا يُعد اللعب الموجه أساسياً في الطفولة المبكرة؟',
-            answer: 'لأنه اللغة الطبيعية التي يكتسب بها الطفل المفاهيم المعرفية والاجتماعية دون رهبة.'
+            id: 'week-3',
+            number: 3,
+            label: 'الأسبوع الثالث',
+            title: 'فكري وأبدعي',
+            published: true,
+            archived: false,
+            likes: 31,
+            opening: 'الإبداع لا يحتاج إلى إمكانات معقدة، بل يحتاج إلى نظرة مختلفة للأشياء البسيطة. استمتعي هذا الأسبوع بمساحة تحفز خيالكِ التربوي.',
+            cultureCategory: 'معلومات تاريخية وثقافية',
+            cultureTitle: 'أول جامعة في التاريخ أسستها امرأة',
+            cultureBody: 'هل تعلمين أن جامعة القرويين في مدينة فاس، التي تُعد أقدم جامعة مستمرة في العالم وفق اليونسكو، أسستها فاطمة الفهرية عام 859م لتكون منارة للعلم والمعرفة؟',
+            entType: 'اختبري ذكاءك',
+            entQuestion: 'ما الكلمة التي يبطل معناها إذا نطقنا بها؟',
+            entOptions: ['السر', 'الصمت', 'الهمس', 'الخيال'],
+            entCorrect: 1,
+            entFeedback: 'إجابة ذكية! الصمت يبطل بمجرد النطق به.',
+            pedTitle: 'ركن «صندوق المفاجآت التربوي»',
+            pedBody: 'ضعي مجسماً أو بطاقة داخل صندوق مغلق مرتبط بموضوع الدرس، وامنحي الطالبات 3 تلميحات لاكتشاف ما بداخله؛ أسلوب يرفع الحماس والتفكير الاستنتاجي.',
+            toolName: 'منصة Padlet للحوائط التفاعلية',
+            toolDesc: 'مساحة رقمية تشاركية لجمع إبداعات الطالبات أو تبادل الأفكار والملفات بين المعلمات بسهولة تامة.',
+            toolUrl: 'https://ar.padlet.com/',
+            motivation: 'لمستكِ الإبداعية البسيطة تحوّل الدرس العادي إلى ذكرى لا تُنسى.'
           },
           {
-            id: 'cul-4',
-            category: 'معلومة اليوم',
-            title: 'فن الاستراحة الذهنية القصيرة',
-            text: 'أخذ استراحة ذهنية مدتها 5 دقائق بعيداً عن الشاشات بعد كل 45 دقيقة عمل يعيد تركيز الدماغ بنسبة تصل إلى 40%.',
-            question: 'كم نسبة استعادة التركيز بعد استراحة ذهنية قصيرة لمدة 5 دقائق؟',
-            answer: 'تصل إلى 40% من تجدد النشاط الذهني والتركيز.'
+            id: 'week-4',
+            number: 4,
+            label: 'الأسبوع الرابع',
+            title: 'معلمة تتطور',
+            published: true,
+            archived: false,
+            likes: 42,
+            opening: 'التطور المستمر رحلة هادئة نخطوها بحب نحو التميز. خصصي لنفسكِ هذه الدقائق لتكتشفي أدوات ذكية تختصر وقتكِ وتضاعف أثركِ.',
+            cultureCategory: 'معلومات تربوية',
+            cultureTitle: 'قاعدة الـ 15 دقيقة للتعلم الذاتي',
+            cultureBody: 'تخصيص 15 دقيقة فقط يومياً للقراءة أو تعلم مهارة رقمية جديدة يعادل أكثر من 90 ساعة من التطوير المهني سنوياً دون أي ضغط على جدولكِ اليومي.',
+            entType: 'ألغاز ذهنية',
+            entQuestion: 'أنا ابن الماء، ولكن إذا وُضعتُ في الماء أموت.. فمن أنا؟',
+            entOptions: ['الثلج', 'الملح', 'السفينة', 'السمكة'],
+            entCorrect: 0,
+            entFeedback: 'مبدعة! الثلج يتكون من الماء، وإذا وُضع في الماء ذاب واختفى.',
+            pedTitle: 'استراتيجية «التعزيز بالبطاقات الذهبية»',
+            pedBody: 'امنحي بطاقة تقدير رمزية للطالبة التي تساعد زميلتها أو تحافظ على هدوء المجموعة؛ لتعزيز القيم السلوكية الإيجابية إلى جانب التفوق الدراسي.',
+            toolName: 'أداة Gamma للعروض الذكية',
+            toolDesc: 'أنشئي عروضاً تقديمية تربوية متكاملة ومنسقة بالذكاء الاصطناعي خلال ثوانٍ بمجرد كتابة عنوان الدرس.',
+            toolUrl: 'https://gamma.app/',
+            motivation: 'استثماركِ في تطوير ذاتكِ هو أجمل هدية تقدمينها لمستقبلكِ المهني.'
           }
         ],
-        entertainment: [
-          {
-            id: 'ent-1',
-            type: 'لغز الأسبوع',
-            title: 'لغز السماء',
-            question: 'ما هو الشيء الذي يمشي بلا أرجل ويبكي بلا عيون؟',
-            options: ['السحاب', 'النهر', 'الرياح', 'القلم'],
-            correctIndex: 0,
-            hint: 'تراه في السماء حاملاً للخير والمطر.',
-            feedback: 'عبقرية! السحاب يسير في السماء ويمطر كأنه يبكي.'
-          },
-          {
-            id: 'ent-2',
-            type: 'اختبري ذكاءك',
-            title: 'تحدي سرعة البديهة',
-            question: 'في سباق للجري، تجاوزتِ المتسابقة التي في المركز الثاني.. فما هو مركزكِ الآن؟',
-            options: ['المركز الأول', 'المركز الثاني', 'المركز الثالث', 'الأخير'],
-            correctIndex: 1,
-            hint: 'ركزي في موقع المتسابقة التي تجاوزتِها!',
-            feedback: 'دقيقة الملاحظة! عندما تتجاوزين صاحبة المركز الثاني، تأخذين مكانها في المركز الثاني.'
-          },
-          {
-            id: 'ent-3',
-            type: 'ألعاب الكلمات',
-            title: 'كلمة السر التربوية',
-            question: 'كلمة من 5 حروف، إذا حذفتِ أول حرفين أصبحت (علم)، وإذا أبقيتِها كاملة فهي أساس مهنتنا.. ما هي؟',
-            options: ['معلمة', 'تعليم', 'علوم', 'أعلام'],
-            correctIndex: 0,
-            hint: 'تبدأ بحرف الميم وتنتهي بالتاء المربوطة.',
-            feedback: 'رائعة يا معلمة! كلمة (معلمة) إذا حذفنا (مـ) والتاء أصبحت (علم).'
-          },
-          {
-            id: 'ent-4',
-            type: 'تحديات الذاكرة والملاحظة',
-            title: 'اكتشفي المختلف',
-            question: 'أي من الكلمات التالية لا ينتمي للمجموعة من حيث المعنى؟ (وردة – ياسمين – نرجس – فراشة)',
-            options: ['وردة', 'ياسمين', 'نرجس', 'فراشة'],
-            correctIndex: 3,
-            hint: 'ثلاث منها أزهار وواحدة كائن حي يطير.',
-            feedback: 'أحسنتِ! الفراشة هي الكائن الطائر بينما البقية أزهار عطرة.'
-          }
-        ],
-        pedagogy: [
-          {
-            id: 'ped-1',
-            category: 'استراتيجية تعليمية في دقيقة',
-            title: 'استراتيجية "أعواد المثلجات الملونة"',
-            explanation: 'ضمان العدالة في مشاركة جميع الطالبات وإبقاء الجميع في حالة استعداد وانتباه طوال الحصة.',
-            application: 'اكتبي اسم كل طالبة على عود خشبي ملون وضعيه في كوب أنيق. اسحبي عوداً عشوائياً عند طرح السؤال، ثم ضعي العود في كوب "تمت المشاركة".'
-          },
-          {
-            id: 'ped-2',
-            category: 'فكرة لإدارة الصف',
-            title: 'إشارة "جرس الهدوء اللطيف"',
-            explanation: 'ضبط إيقاع الصف والانتقال بين الأنشطة دون رفع الصوت أو إجهاد الحبال الصوتية للمعلمة.',
-            application: 'استخدمي جرساً صغيراً ناعم الصوت أو تصفيقة إيقاعية متفق عليها (تصفيقتان ثم صمت)، فتستجيب الطالبات فوراً بابتسامة وهدوء.'
-          },
-          {
-            id: 'ped-3',
-            category: 'أساليب تحفيز الطالبات',
-            title: 'شجرة الإنجاز الصفية',
-            explanation: 'تعزيز روح التعاون والعمل الجماعي بين الطالبات بدلاً من التنافس الفردي المرهق.',
-            application: 'علّقي مجسم شجرة ورقية في الصف، وكلما أتمت المجموعة مهمة بنجاح تضيف ورقة أو زهرة ملونة على الشجرة حتى تزهر بالكامل.'
-          },
-          {
-            id: 'ped-4',
-            category: 'علاج ضعف التحصيل',
-            title: 'بطاقات "خطوة بخطوة" البصرية',
-            explanation: 'تبسيط المهارات الأساسية للطالبات اللاتي يحتجن دعماً إضافياً عبر التدرج البصري.',
-            application: 'قسّمي المهارة إلى 3 بطاقات مصورة صغيرة؛ عند إتقان البطاقة الأولى تنتقل الطالبة للثانية مع تعزيز فوري.'
-          }
-        ],
-        development: [
-          {
-            id: 'dev-1',
-            category: 'أداة رقمية من الأسبوع',
-            title: 'منصة Wordwall للأنشطة التفاعلية',
-            description: 'تصميم عجلة الحظ، المطابقة، وفرز المجموعات بواجهة عربية جذابة ومناسبة للسبورة الذكية.',
-            url: 'https://wordwall.net/ar',
-            tip: 'استخدمي قالب "عجلة الأسماء" لاختيار الطالبات بطريقة مشوقة.'
-          },
-          {
-            id: 'dev-2',
-            category: 'توظيف الذكاء الاصطناعي في التعليم',
-            title: 'تصميم قصص مصورة للطفولة المبكرة',
-            description: 'يمكنكِ توليد قصص تربوية هادفة بأسماء طالباتكِ لتعزيز قيمة سلوكية معينة في دقائق.',
-            url: 'https://www.canva.com/ar_eg/',
-            tip: 'اجعلي القصة قصيرة من 4 مشاهد بألوان هادئة ورسومات واضحة.'
-          },
-          {
-            id: 'dev-3',
-            category: 'مهارة مهنية',
-            title: 'فن التغذية الراجعة الإيجابية',
-            description: 'التركيز على مدح الجهد والخطوات التي بذلتها الطالبة (أعجبني تركيزكِ وتنظيمكِ) بدلاً من المدح العام فقط.',
-            url: 'https://www.edutopia.org/',
-            tip: 'استبدلي عبارة "أحسنتِ" بعبارة "أعجبتني طريقتكِ في ترتيب الحروف".'
-          },
-          {
-            id: 'dev-4',
-            category: 'تطبيق يستحق التجربة',
-            title: 'ClassDojo لإدارة السلوك والتواصل',
-            description: 'تطبيق ممتع بشخصيات كرتونية لطيفة لتعزيز السلوك الإيجابي ومشاركة الإنجازات.',
-            url: 'https://www.classdojo.com/',
-            tip: 'فعّلي المؤقت البصري المدمج في التطبيق لتنظيم وقت الأنشطة الصفية.'
-          }
-        ],
-        organization: {
-          tips: [
+        sections: {
+          culture: [
             {
-              id: 'org-1',
-              category: 'إدارة الوقت',
-              title: 'قاعدة الدقيقتين للمهام السريعة',
-              description: 'أي مهمة مدرسية أو إدارية تستغرق أقل من دقيقتين (مثل الرد على رسالة أو توقيع نموذج) أنجزيها فوراً ولا تؤجليها لقائمة المهام.'
+              id: 'c1',
+              category: 'هل تعلمين؟',
+              title: 'قوة القراءة الجهرية للأطفال',
+              text: 'القراءة الجهرية لمدة 10 دقائق يومياً لطالبات الطفولة المبكرة تزيد حصيلتهن اللغوية بأكثر من 300 ألف كلمة سنوياً وتنمي الخيال العاطفي.',
+              question: 'كم دقيقة يومياً تكفي لإحداث فرق كبير في الحصيلة اللغوية للطفل؟',
+              answer: '10 دقائق فقط يومياً من القراءة التفاعلية المعبرة.',
+              likes: 18
             },
             {
-              id: 'org-2',
-              category: 'ترتيب الأولويات',
-              title: 'مصفوفة الأولويات الذكية (أهم 3 مهام)',
-              description: 'اختاري في بداية كل يوم 3 مهام أساسية فقط يجب إنجازها؛ فإنجاز 3 مهام بتركيز يمنحكِ شعوراً رائعاً بالرضا دون إرهاق.'
+              id: 'c2',
+              category: 'حقائق علمية',
+              title: 'الابتسامة وتجديد الطاقة الذهنية',
+              text: 'الابتسامة الصادقة تحفز الدماغ على إفراز هرموني الدوبامين والسيروتونين، مما يخفض التوتر فوراً وينقل عدوى الإيجابية إلى المحيطين.',
+              question: 'ما الهرمونات التي يفرزها الدماغ عند الابتسام لتقليل التوتر؟',
+              answer: 'هرمونا الدوبامين والسيروتونين المسؤولان عن السعادة والهدوء.',
+              likes: 23
             },
             {
-              id: 'org-3',
-              category: 'تقليل المهام المتكررة',
-              title: 'بنك القوالب الجاهزة',
-              description: 'احتفظي بمجلد خاص يضم قوالب تحضير جاهزة، شهادات شكر، ورسائل ترحيب لتعدلي عليها بسرعة بدلاً من البدء من الصفر كل مرة.'
+              id: 'c3',
+              category: 'معلومات تربوية',
+              title: 'التعلم باللعب في الطفولة المبكرة',
+              text: 'اللعب الموجه ليس ترفيهاً فحسب، بل هو اللغة الطبيعية التي يبني بها الطفل مفاهيمه الرياضية واللغوية والاجتماعية بعمق.',
+              question: 'لماذا يُعد اللعب الموجه أساسياً في الطفولة المبكرة؟',
+              answer: 'لأنه اللغة الطبيعية التي يكتسب بها الطفل المفاهيم المعرفية والاجتماعية دون رهبة.',
+              likes: 21
+            },
+            {
+              id: 'c4',
+              category: 'معلومة اليوم',
+              title: 'قاعدة الاستراحة الذهنية القصيرة',
+              text: 'أخذ استراحة ذهنية مدتها 5 دقائق بعيداً عن الشاشات بعد كل 45 دقيقة عمل يعيد تركيز الدماغ بنسبة تصل إلى 40%.',
+              question: 'كم تصل نسبة استعادة التركيز بعد استراحة ذهنية لمدة 5 دقائق؟',
+              answer: 'تصل إلى 40% من تجدد النشاط الذهني والتركيز.',
+              likes: 16
             }
           ],
-          templates: [
+          entertainment: [
             {
-              id: 'tpl-1',
-              title: 'قالب تخطيط الأسبوع الدراسي للمعلمة',
-              items: [
-                'الأحد: تهيئة الأسبوع وتحديد الأهداف الأساسية',
-                'الاثنين: تنفيذ النشاط التفاعلي ومتابعة المجموعات',
-                'الثلاثاء: تعزيز المهارات وتقديم التغذية الراجعة',
-                'الأربعاء: تقييم مرحلي وتوثيق الإنجازات',
-                'الخميس: مراجعة ممتعة وتكريم نجمات الأسبوع'
-              ]
+              id: 'e1',
+              type: 'لغز الأسبوع',
+              title: 'لغز السماء',
+              question: 'ما هو الشيء الذي يمشي بلا أرجل ويبكي بلا عيون؟',
+              options: ['السحاب', 'النهر', 'الرياح', 'القلم'],
+              correct: 0,
+              hint: 'تراه في السماء حاملاً للخير والمطر.',
+              feedback: 'عبقرية! السحاب يسير في السماء ويمطر كأنه يبكي.'
             },
             {
-              id: 'tpl-2',
-              title: 'قائمة التحقق من جاهزية البيئة الصفية',
-              items: [
-                'ترتيب الأركان التعليمية والوسائل البصرية',
-                'تحديث لوحة التعزيز ولوحة نجمات الأسبوع',
-                'تجهيز البطاقات والأدوات للأنشطة الجماعية',
-                'التأكد من وضوح الإضاءة والتهوية المريحة'
-              ]
-            }
-          ]
-        },
-        gratitude: {
-          weekMessage: 'إلى كل معلمة تمنح من وقتها وقلبها وابتسامتها لتصنع فرقاً في حياة صغيراتنا.. شكراً لعطائكِ الذي لا ينضب، فأنتِ نبض المدرسة وسرّ تميزها.',
-          appreciationCards: [
-            {
-              id: 'grat-1',
-              title: 'بطاقة شكر وتقدير',
-              text: 'شكراً لروحكِ المتعاونة وابتسامتكِ التي تنشر السكينة في أرجاء المدرسة كل صباح.',
-              author: 'إدارة المدرسة'
+              id: 'e2',
+              type: 'اختبري ذكاءك',
+              title: 'تحدي سرعة البديهة',
+              question: 'في سباق للجري، تجاوزتِ المتسابقة التي في المركز الثاني.. فما هو مركزكِ الآن؟',
+              options: ['المركز الأول', 'المركز الثاني', 'المركز الثالث', 'الأخير'],
+              correct: 1,
+              hint: 'ركزي في موقع المتسابقة التي تجاوزتِها!',
+              feedback: 'دقيقة الملاحظة! عندما تتجاوزين صاحبة المركز الثاني، تأخذين مكانها في المركز الثاني.'
             },
             {
-              id: 'grat-2',
-              title: 'عبارة ملهمة',
-              text: 'العطاء الصادق كالعطر، يترك أثره الجميل في كل مكان يمر به دون ضجيج.',
-              author: 'استراحة مُلهمة'
+              id: 'e3',
+              type: 'ألعاب الكلمات',
+              title: 'كلمة السر التربوية',
+              question: 'كلمة من 5 حروف، إذا حذفتِ أول حرفين أصبحت (علم)، وإذا أبقيتِها كاملة فهي أساس مهنتنا.. ما هي؟',
+              options: ['معلمة', 'تعليم', 'علوم', 'أعلام'],
+              correct: 0,
+              hint: 'تبدأ بحرف الميم وتنتهي بالتاء المربوطة.',
+              feedback: 'رائعة يا معلمة! كلمة (معلمة) إذا حذفنا (مـ) والتاء أصبحت (علم).'
             },
             {
-              id: 'grat-3',
-              title: 'تقدير خاص',
-              text: 'جهودكِ المخلصة في رعاية وبناء عقول الطفولة المبكرة محل فخر واعتزاز دائم.',
-              author: 'وكيلة الشؤون التعليمية'
+              id: 'e4',
+              type: 'تحديات الذاكرة والملاحظة',
+              title: 'اكتشفي المختلف',
+              question: 'أي من الكلمات التالية لا ينتمي للمجموعة من حيث المعنى؟ (وردة – ياسمين – نرجس – فراشة)',
+              options: ['وردة', 'ياسمين', 'نرجس', 'فراشة'],
+              correct: 3,
+              hint: 'ثلاث منها أزهار وواحدة كائن حي يطير.',
+              feedback: 'أحسنتِ! الفراشة هي الكائن الطائر بينما البقية أزهار عطرة.'
             }
           ],
-          wallMessages: [
+          pedagogy: [
             {
-              id: 'wall-1',
-              sender: 'معلمة الطفولة المبكرة',
-              type: 'كلمة جميلة',
-              message: 'مبادرة استراحة مُلهمة أصبحت محطتي المفضلة كل أسبوع لتجديد طاقتي وابتسامتي، شكراً من القلب.',
-              date: 'هذا الأسبوع'
+              id: 'p1',
+              category: 'استراتيجية تعليمية في دقيقة',
+              title: 'استراتيجية «أعواد المثلجات الملونة»',
+              explanation: 'ضمان العدالة في مشاركة جميع الطالبات وإبقاء الجميع في حالة استعداد وانتباه طوال الحصة.',
+              application: 'اكتبي اسم كل طالبة على عود خشبي ملون وضعيه في كوب أنيق. اسحبي عوداً عشوائياً عند طرح السؤال، ثم ضعي العود في كوب «تمت المشاركة».'
             },
             {
-              id: 'wall-2',
-              sender: 'أ. نورة',
-              type: 'فكرة للأسبوع القادم',
-              message: 'أقترح إضافة فقرة لأجمل كتاب تربوي مختصر أو قصة ملهمة قصيرة للمعلمات.',
-              date: 'منذ يومين'
+              id: 'p2',
+              category: 'فكرة لإدارة الصف',
+              title: 'إشارة «جرس الهدوء اللطيف»',
+              explanation: 'ضبط إيقاع الصف والانتقال بين الأنشطة دون رفع الصوت أو إجهاد الحبال الصوتية للمعلمة.',
+              application: 'استخدمي جرساً صغيراً ناعم الصوت أو تصفيقة إيقاعية متفق عليها (تصفيقتان ثم صمت)، فتستجيب الطالبات فوراً بابتسامة وهدوء.'
+            },
+            {
+              id: 'p3',
+              category: 'أساليب تحفيز الطالبات',
+              title: 'شجرة الإنجاز الصفية',
+              explanation: 'تعزيز روح التعاون والعمل الجماعي بين الطالبات بدلاً من التنافس الفردي المرهق.',
+              application: 'علّقي مجسم شجرة ورقية في الصف، وكلما أتمت المجموعة مهمة بنجاح تضيف ورقة أو زهرة ملونة على الشجرة حتى تزهر بالكامل.'
+            },
+            {
+              id: 'p4',
+              category: 'علاج ضعف التحصيل',
+              title: 'بطاقات «خطوة بخطوة» البصرية',
+              explanation: 'تبسيط المهارات الأساسية للطالبات اللاتي يحتجن دعماً إضافياً عبر التدرج البصري.',
+              application: 'قسّمي المهارة إلى 3 بطاقات مصورة صغيرة؛ عند إتقان البطاقة الأولى تنتقل الطالبة للثانية مع تعزيز فوري.'
             }
-          ]
-        }
-      },
-      challenges: [
-        {
-          id: 'ch-1',
-          title: 'تحدي المعلمة المُلهمة الشامل',
-          badgeAwarded: 'نجمة التحدي',
-          questions: [
+          ],
+          development: [
             {
-              q: 'ما هو العامل الأهم الذي يعزز الأمان النفسي لطالبات الطفولة المبكرة عند دخول الفصل؟',
-              options: [
-                'الاستقبال الدافئ والابتسامة والتواصل الإيجابي',
-                'البدء الفوري بالواجبات الكتابية',
-                'الصمت التام طوال اليوم الدراسي'
-              ],
-              correct: 0,
-              explain: 'الاستقبال الدافئ يفتح بوابة الأمان النفسي والاستعداد للتعلم لدى الطفلة.'
+              id: 'd1',
+              category: 'أداة رقمية من الأسبوع',
+              title: 'منصة Wordwall للأنشطة التفاعلية',
+              description: 'تصميم عجلة الحظ، المطابقة، وفرز المجموعات بواجهة عربية جذابة ومناسبة للسبورة الذكية.',
+              url: 'https://wordwall.net/ar',
+              tip: 'استخدمي قالب «عجلة الأسماء» لاختيار الطالبات بطريقة مشوقة.'
             },
             {
-              q: 'أي مما يلي يُعد من فوائد الاستراحة الذهنية القصيرة للمعلمة؟',
-              options: [
-                'زيادة التشتت الذهني',
-                'تجديد التركيز وتخفيف الإجهاد ورفع الإبداع',
-                'تأخير إنجاز المهام'
-              ],
-              correct: 1,
-              explain: 'الاستراحة القصيرة الواعية تعيد شحن الطاقة الذهنية وتزيد الإنتاجية.'
+              id: 'd2',
+              category: 'توظيف الذكاء الاصطناعي في التعليم',
+              title: 'تصميم قصص مصورة للطفولة المبكرة',
+              description: 'يمكنكِ توليد قصص تربوية هادفة بأسماء طالباتكِ لتعزيز قيمة سلوكية معينة في دقائق.',
+              url: 'https://www.canva.com/ar_eg/',
+              tip: 'اجعلي القصة قصيرة من 4 مشاهد بألوان هادئة ورسومات واضحة.'
             },
             {
-              q: 'في استراتيجية "أعواد المثلجات"، ما الهدف التربوي الأساسي من استخدامها؟',
-              options: [
-                'تزيين طاولة المعلمة فقط',
-                'تحقيق العدالة في المشاركة وإبقاء جميع الطالبات في حالة انتباه',
-                'إلغاء العمل الجماعي'
-              ],
-              correct: 1,
-              explain: 'تضمن مشاركة الجميع بعدالة وتحفز الانتباه المستمر دون قلق.'
+              id: 'd3',
+              category: 'مهارة مهنية',
+              title: 'فن التغذية الراجعة الإيجابية',
+              description: 'التركيز على مدح الجهد والخطوات التي بذلتها الطالبة بدلاً من المدح العام فقط.',
+              url: 'https://www.edutopia.org/',
+              tip: 'استبدلي عبارة «أحسنتِ» بعبارة «أعجبتني طريقتكِ في ترتيب الحروف».'
             },
             {
-              q: 'لغز سريع: ما الشيء الذي يكتب ولا يقرأ؟',
-              options: ['القلم', 'الكتاب', 'السبورة', 'الدفتر'],
-              correct: 0,
-              explain: 'القلم يكتب الكلمات لكنه لا يقرؤها!'
+              id: 'd4',
+              category: 'تطبيق يستحق التجربة',
+              title: 'ClassDojo لإدارة السلوك والتواصل',
+              description: 'تطبيق ممتع بشخصيات كرتونية لطيفة لتعزيز السلوك الإيجابي ومشاركة الإنجازات.',
+              url: 'https://www.classdojo.com/',
+              tip: 'فعّلي المؤقت البصري المدمج في التطبيق لتنظيم وقت الأنشطة الصفية.'
             }
-          ]
-        }
-      ]
-    };
-
-    const BADGES_CATALOG = [
-      { id: 'قارئة متميزة', title: 'قارئة متميزة', desc: 'لتصفحكِ المعلومات الثقافية والومضات التربوية بشغف.', style: 'from-pink-100 to-rose-50 text-rose-800 border-rose-300' },
-      { id: 'صاحبة فكر', title: 'صاحبة فكر', desc: 'لمشاركتكِ الإيجابية وتفاعلكِ المُلهم في مساحة الامتنان.', style: 'from-purple-100 to-indigo-50 text-purple-800 border-purple-300' },
-      { id: 'مبدعة الأسبوع', title: 'مبدعة الأسبوع', desc: 'لتنظيمكِ الأسبوعي واستكشافكِ أدوات التطوير المهني.', style: 'from-amber-100 to-yellow-50 text-amber-900 border-amber-300' },
-      { id: 'نجمة التحدي', title: 'نجمة التحدي', desc: 'لاجتيازكِ تحدي المعلمة المُلهمة بنجاح وتألق.', style: 'from-emerald-100 to-teal-50 text-teal-900 border-teal-300' }
-    ];
-
-    // 2. إدارة الحالة (State) والحفظ الدائم في LocalStorage
-    let platformData = (() => {
-      try {
-        const saved = localStorage.getItem('inspiring_break_html_v1');
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_PLATFORM_DATA));
-    })();
-
-    let userProgress = (() => {
-      try {
-        const saved = localStorage.getItem('inspiring_break_user_html_v1');
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return {
-        earnedBadges: ['قارئة متميزة'],
-        likedWeeks: [],
-        weeklyTasks: [
-          { id: 1, text: 'تطبيق استراتيجية بطاقة الدخول الصباحية', done: true },
-          { id: 2, text: 'تجربة تصميم نشاط تفاعلي قصير للطالبات', done: false },
-          { id: 3, text: 'تخصيص 15 دقيقة للقراءة والاسترخاء', done: false }
+          ],
+          organization: {
+            tips: [
+              {
+                id: 'o1',
+                category: 'إدارة الوقت',
+                title: 'قاعدة الدقيقتين للمهام السريعة',
+                description: 'أي مهمة مدرسية أو إدارية تستغرق أقل من دقيقتين (مثل الرد على رسالة أو توقيع نموذج) أنجزيها فوراً ولا تؤجليها.'
+              },
+              {
+                id: 'o2',
+                category: 'ترتيب الأولويات',
+                title: 'مصفوفة الأولويات الذكية (أهم 3 مهام)',
+                description: 'اختاري في بداية كل يوم 3 مهام أساسية فقط يجب إنجازها؛ فإنجاز 3 مهام بتركيز يمنحكِ شعوراً رائعاً بالرضا دون إرهاق.'
+              },
+              {
+                id: 'o3',
+                category: 'تقليل المهام المتكررة',
+                title: 'بنك القوالب الجاهزة',
+                description: 'احتفظي بمجلد خاص يضم قوالب تحضير جاهزة، شهادات شكر، ورسائل ترحيب لتعدلي عليها بسرعة بدلاً من البدء من الصفر.'
+              }
+            ],
+            templates: [
+              {
+                id: 't1',
+                title: 'قالب تخطيط الأسبوع الدراسي للمعلمة',
+                items: [
+                  'الأحد: تهيئة الأسبوع وتحديد الأهداف الأساسية',
+                  'الاثنين: تنفيذ النشاط التفاعلي ومتابعة المجموعات',
+                  'الثلاثاء: تعزيز المهارات وتقديم التغذية الراجعة',
+                  'الأربعاء: تقييم مرحلي وتوثيق الإنجازات',
+                  'الخميس: مراجعة ممتعة وتكريم نجمات الأسبوع'
+                ]
+              },
+              {
+                id: 't2',
+                title: 'قائمة التحقق من جاهزية البيئة الصفية',
+                items: [
+                  'ترتيب الأركان التعليمية والوسائل البصرية',
+                  'تحديث لوحة التعزيز ولوحة نجمات الأسبوع',
+                  'تجهيز البطاقات والأدوات للأنشطة الجماعية',
+                  'التأكد من وضوح الإضاءة والتهوية المريحة'
+                ]
+              }
+            ]
+          },
+          gratitude: {
+            weekMessage: 'إلى كل معلمة تمنح من وقتها وقلبها وابتسامتها لتصنع فرقاً في حياة صغيراتنا.. شكراً لعطائكِ الذي لا ينضب، فأنتِ نبض المدرسة وسرّ تميزها.',
+            cards: [
+              {
+                id: 'g1',
+                title: 'بطاقة شكر وتقدير',
+                text: 'شكراً لروحكِ المتعاونة وابتسامتكِ التي تنشر السكينة في أرجاء المدرسة كل صباح.',
+                author: 'إدارة المدرسة'
+              },
+              {
+                id: 'g2',
+                title: 'عبارة ملهمة',
+                text: 'العطاء الصادق كالعطر، يترك أثره الجميل في كل مكان يمر به دون ضجيج.',
+                author: 'استراحة مُلهمة'
+              },
+              {
+                id: 'g3',
+                title: 'تقدير خاص',
+                text: 'جهودكِ المخلصة في رعاية وبناء عقول الطفولة المبكرة محل فخر واعتزاز دائم.',
+                author: 'وكيلة الشؤون التعليمية'
+              }
+            ],
+            wall: [
+              {
+                id: 'w1',
+                sender: 'معلمة الطفولة المبكرة',
+                type: 'كلمة جميلة',
+                message: 'مبادرة استراحة مُلهمة أصبحت محطتي المفضلة كل أسبوع لتجديد طاقتي وابتسامتي، شكراً من القلب.',
+                date: 'هذا الأسبوع'
+              },
+              {
+                id: 'w2',
+                sender: 'أ. نورة',
+                type: 'فكرة للأسبوع القادم',
+                message: 'أقترح إضافة فقرة لأجمل كتاب تربوي مختصر أو قصة ملهمة قصيرة للمعلمات.',
+                date: 'منذ يومين'
+              }
+            ]
+          }
+        },
+        challenges: [
+          {
+            id: 'ch1',
+            title: 'تحدي المعلمة المُلهمة الشامل',
+            badge: 'نجمة التحدي',
+            questions: [
+              {
+                q: 'ما هو العامل الأهم الذي يعزز الأمان النفسي لطالبات الطفولة المبكرة عند دخول الفصل؟',
+                options: [
+                  'الاستقبال الدافئ والابتسامة والتواصل الإيجابي',
+                  'البدء الفوري بالواجبات الكتابية',
+                  'الصمت التام طوال اليوم الدراسي'
+                ],
+                correct: 0,
+                explain: 'الاستقبال الدافئ يفتح بوابة الأمان النفسي والاستعداد للتعلم لدى الطفلة.'
+              },
+              {
+                q: 'أي مما يلي يُعد من فوائد الاستراحة الذهنية القصيرة للمعلمة؟',
+                options: [
+                  'زيادة التشتت الذهني',
+                  'تجديد التركيز وتخفيف الإجهاد ورفع الإبداع',
+                  'تأخير إنجاز المهام'
+                ],
+                correct: 1,
+                explain: 'الاستراحة القصيرة الواعية تعيد شحن الطاقة الذهنية وتزيد الإنتاجية.'
+              },
+              {
+                q: 'في استراتيجية «أعواد المثلجات»، ما الهدف التربوي الأساسي من استخدامها؟',
+                options: [
+                  'تزيين طاولة المعلمة فقط',
+                  'تحقيق العدالة في المشاركة وإبقاء جميع الطالبات في حالة انتباه',
+                  'إلغاء العمل الجماعي'
+                ],
+                correct: 1,
+                explain: 'تضمن مشاركة الجميع بعدالة وتحفز الانتباه المستمر دون قلق.'
+              },
+              {
+                q: 'لغز سريع: ما الشيء الذي يكتب ولا يقرأ؟',
+                options: ['القلم', 'الكتاب', 'السبورة', 'الدفتر'],
+                correct: 0,
+                explain: 'القلم يكتب الكلمات لكنه لا يقرؤها!'
+              }
+            ]
+          }
         ]
       };
-    })();
 
-    let state = {
-      activeTab: 'home', // home | week | sections | challenges | archive | stars | admin
-      activeSectionSubTab: 'culture', // culture | entertainment | pedagogy | development | organization | gratitude
-      selectedWeekId: 'week-4',
-      quoteIndex: 0,
-      mobileMenuOpen: false,
-      revealedCulture: {},
-      entAnswers: {},
-      quizStep: 0,
-      quizAnswers: {},
-      quizFinished: false,
-      archiveSearch: '',
-      archiveFilter: 'all',
-      certName: '',
-      certType: 'شهادة مشاركة وتفاعل',
-      isAdminAuth: false,
-      adminSubTab: 'weeks', // weeks | content | settings | wall | backup
-      editingWeekId: null
-    };
-
-    function savePlatformData() {
-      try {
-        localStorage.setItem('inspiring_break_html_v1', JSON.stringify(platformData));
-      } catch (e) {
-        showToast('تنبيه: تعذر الحفظ في ذاكرة المتصفح', 'error');
-      }
-    }
-
-    function saveUserProgress() {
-      try {
-        localStorage.setItem('inspiring_break_user_html_v1', JSON.stringify(userProgress));
-      } catch (e) {}
-    }
-
-    // 3. أدوات مساعدة عامة (Toast, Badges, Share, Escape HTML)
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    let toastTimer = null;
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const bgClass = type === 'error'
-        ? 'bg-red-50 text-red-800 border-red-200'
-        : type === 'badge'
-        ? 'bg-gradient-to-l from-amber-100 via-rose-100 to-purple-100 text-stone-900 border-amber-300'
-        : 'bg-white text-stone-800 border-rose-200';
-
-      container.innerHTML = `
-        <div class="px-5 py-3 rounded-full shadow-xl border flex items-center gap-2.5 text-sm font-bold ${bgClass} page-enter">
-          <span class="text-amber-500">✨</span>
-          <span>${escapeHtml(message)}</span>
-        </div>
-      `;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        container.innerHTML = '';
-      }, 3400);
-    }
-
-    function unlockBadge(badgeId) {
-      if (!userProgress.earnedBadges.includes(badgeId)) {
-        userProgress.earnedBadges.push(badgeId);
-        saveUserProgress();
-        showToast(`مبارك! حصلتِ على شارة «${badgeId}» 🏅`, 'badge');
-      }
-    }
-
-    function shareWhatsApp(text) {
-      const url = window.location.href;
-      const msg = `${text}\n\n🌸 استراحة مُلهمة | ${platformData.settings.officialInfo.school}\n${url}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-    }
-
-    function copyPlatformLink() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(window.location.href).then(() => {
-          showToast('تم نسخ رابط المنصة لمشاركته مع زميلاتكِ ✨');
-        }).catch(() => {
-          showToast('رابط المنصة جاهز للمشاركة من شريط المتصفح 🌸');
-        });
-      } else {
-        showToast('رابط المنصة جاهز للمشاركة من شريط المتصفح 🌸');
-      }
-    }
-
-    function getPublishedWeeks() {
-      return (platformData.weeks || []).filter(w => w.published);
-    }
-
-    function getLatestWeek() {
-      const pub = getPublishedWeeks();
-      const active = pub.filter(w => !w.archived);
-      return active.length > 0 ? active[active.length - 1] : (pub[pub.length - 1] || platformData.weeks[0]);
-    }
-
-    // 4. التنقل وتحديث القوائم
-    const NAV_ITEMS = [
-      { id: 'home', label: 'الرئيسية' },
-      { id: 'week', label: 'استراحة الأسبوع' },
-      { id: 'sections', label: 'الأقسام الستة' },
-      { id: 'challenges', label: 'التحديات' },
-      { id: 'archive', label: 'الأرشيف' },
-      { id: 'stars', label: 'نجمات الاستراحة' }
-    ];
-
-    function navigateTo(tabId, subTab = null) {
-      state.activeTab = tabId;
-      if (subTab) state.activeSectionSubTab = subTab;
-      state.mobileMenuOpen = false;
-      renderApp();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleMobileMenu() {
-      state.mobileMenuOpen = !state.mobileMenuOpen;
-      renderNav();
-    }
-
-    function renderNav() {
-      document.getElementById('header-slogan').textContent = platformData.settings.slogan;
-
-      const desktopNav = document.getElementById('desktop-nav');
-      desktopNav.innerHTML = NAV_ITEMS.map(item => {
-        const isActive = state.activeTab === item.id;
-        return `
-          <button onclick="navigateTo('${item.id}')" class="px-3.5 py-2 rounded-xl text-sm font-bold transition-all ${
-            isActive
-              ? 'bg-gradient-to-l from-rose-100 to-purple-100 text-[#6B4258] border border-rose-200/80 shadow-2xs'
-              : 'text-stone-600 hover:bg-rose-50/70 hover:text-stone-900'
-          }">
-            ${item.label}
-          </button>
-        `;
-      }).join('');
-
-      const mobileNav = document.getElementById('mobile-nav');
-      if (state.mobileMenuOpen) {
-        mobileNav.classList.remove('hidden');
-        mobileNav.innerHTML = NAV_ITEMS.map(item => {
-          const isActive = state.activeTab === item.id;
-          return `
-            <button onclick="navigateTo('${item.id}')" class="w-full text-right px-4 py-3 rounded-xl text-sm font-bold block ${
-              isActive ? 'bg-gradient-to-l from-rose-100 to-purple-100 text-rose-900' : 'text-stone-600 hover:bg-stone-50'
-            }">
-              ${item.label}
-            </button>
-          `;
-        }).join('');
-      } else {
-        mobileNav.classList.add('hidden');
-      }
-
-      const adminBtn = document.getElementById('admin-nav-btn');
-      if (state.activeTab === 'admin') {
-        adminBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-stone-800 text-amber-200 border border-stone-700 transition';
-      } else {
-        adminBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-[#FAF8F5] hover:bg-amber-50 text-stone-700 border border-amber-300/70 transition';
-      }
-    }
-
-    // 5. عرض الصفحات (Render Views)
-    function renderApp() {
-      renderNav();
-      const root = document.getElementById('app-root');
-
-      if (state.activeTab === 'home') root.innerHTML = renderHomeView();
-      else if (state.activeTab === 'week') root.innerHTML = renderWeekView();
-      else if (state.activeTab === 'sections') root.innerHTML = renderSectionsView();
-      else if (state.activeTab === 'challenges') root.innerHTML = renderChallengesView();
-      else if (state.activeTab === 'archive') root.innerHTML = renderArchiveView();
-      else if (state.activeTab === 'stars') root.innerHTML = renderStarsView();
-      else if (state.activeTab === 'admin') root.innerHTML = renderAdminView();
-    }
-
-    // --- 5.1 الصفحة الرئيسية ---
-    function renderHomeView() {
-      const pubWeeks = getPublishedWeeks();
-      const latestWeek = getLatestWeek();
-      const quotes = platformData.settings.motivationalQuotes || [];
-      const currentQuote = quotes[state.quoteIndex % quotes.length] || '';
-      const info = platformData.settings.officialInfo;
-
-      const sixCards = [
-        { id: 'culture', title: 'دقيقة ثقافة', desc: 'معلومات سريعة، حقائق علمية، وسؤال ثقافي يغذي الفضول المعرفي.', bg: 'from-rose-50 to-pink-50/40', badge: 'معرفة' },
-        { id: 'entertainment', title: 'استراحة ترفيه', desc: 'ألغاز ذهنية، تحدي سرعة البديهة، وألعاب كلمات خفيفة تبهج يومكِ.', bg: 'from-purple-50 to-indigo-50/40', badge: 'متعة' },
-        { id: 'pedagogy', title: 'ومضة تربوية', desc: 'استراتيجيات صفية في دقيقة وأفكار ملهمة لتحفيز طالبات الطفولة المبكرة.', bg: 'from-amber-50 to-yellow-50/40', badge: 'إلهام صفي' },
-        { id: 'development', title: 'تطوير مهني', desc: 'أدوات رقمية حديثة، تطبيقات تعليمية، ومهارات ذكية تسهل عملكِ.', bg: 'from-indigo-50 to-blue-50/40', badge: 'نمو' },
-        { id: 'organization', title: 'تنظيم وإبداع', desc: 'مخطط أسبوعي تفاعلي، نصائح لإدارة الوقت، وقوالب تنظيمية جاهزة.', bg: 'from-teal-50 to-emerald-50/40', badge: 'تخطيط' },
-        { id: 'gratitude', title: 'مساحة امتنان', desc: 'كلمات شكر دافئة، بطاقات تقدير، وحائط لمشاركة العبارات الإيجابية.', bg: 'from-pink-50 to-rose-50/40', badge: 'إيجابية' }
+      const BADGES_LIST = [
+        { id: 'قارئة متميزة', title: 'قارئة متميزة', desc: 'لتصفحكِ المعلومات الثقافية والومضات التربوية بشغف.', bg: '#FDECEF', border: '#F5B8C8', color: '#7A2E46' },
+        { id: 'صاحبة فكر', title: 'صاحبة فكر', desc: 'لمشاركتكِ الإيجابية واقتراحاتكِ في مساحة الامتنان.', bg: '#F3E8FF', border: '#D6BCFA', color: '#44337A' },
+        { id: 'مبدعة الأسبوع', title: 'مبدعة الأسبوع', desc: 'لتنظيمكِ الأسبوعي واستكشافكِ أدوات التطوير المهني.', bg: '#FDF7E4', border: '#E6C875', color: '#7D5A08' },
+        { id: 'نجمة التحدي', title: 'نجمة التحدي', desc: 'لاجتيازكِ تحدي المعلمة المُلهمة بنجاح وتألق.', bg: '#E6F7EF', border: '#8FD6B5', color: '#145A32' }
       ];
 
-      return `
-        <div class="space-y-10 page-enter">
-          <!-- القسم الترحيبي وبطاقة الأسبوع -->
-          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-bl from-[#FADADD]/65 via-[#E6E6FA]/65 to-[#F5F5DC]/90 border border-[#D4AF37]/35 p-6 sm:p-10 md:p-12 shadow-xs">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div class="lg:col-span-8 space-y-5">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-amber-300/60 text-xs sm:text-sm font-bold text-[#7A495C]">
-                  <span>✨</span>
-                  <span>${escapeHtml(platformData.settings.welcomeHeadline)}</span>
+      function cloneDefault() {
+        return JSON.parse(JSON.stringify(INITIAL_DATA));
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.weeks) && parsed.settings) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.error('Load data error:', err);
+        }
+        return cloneDefault();
+      }
+
+      function loadUser() {
+        try {
+          const raw = localStorage.getItem(USER_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.badges)) {
+              return parsed;
+            }
+          }
+        } catch (err) {}
+        return {
+          badges: ['قارئة متميزة'],
+          likedWeeks: [],
+          likedCulture: [],
+          tasks: [
+            { id: 1, text: 'تطبيق استراتيجية بطاقة الدخول الصباحية', done: true },
+            { id: 2, text: 'تجربة تصميم نشاط تفاعلي قصير للطالبات', done: false },
+            { id: 3, text: 'تخصيص 15 دقيقة للقراءة والاسترخاء', done: false }
+          ]
+        };
+      }
+
+      let db = loadData();
+      let user = loadUser();
+
+      let appState = {
+        page: 'home', // home | week | sections | challenges | archive | stars | admin
+        sectionTab: 'culture', // culture | entertainment | pedagogy | development | organization | gratitude
+        selectedWeekId: 'week-4',
+        quoteIdx: 0,
+        mobileOpen: false,
+        revealedAnswers: {},
+        entPicked: {},
+        quizIdx: 0,
+        quizPicked: {},
+        quizDone: false,
+        archiveQuery: '',
+        archiveCategory: 'all', // all | weeks | culture | pedagogy | development
+        certName: '',
+        certTitle: 'شهادة مشاركة وتفاعل',
+        adminLoggedIn: false,
+        adminTab: 'weeks', // weeks | content | settings | wall | backup
+        editingWeekId: null
+      };
+
+      function persistAll() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+          localStorage.setItem(USER_KEY, JSON.stringify(user));
+        } catch (err) {
+          showToast('تعذر حفظ البيانات محلياً', 'error');
+        }
+      }
+
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimeout = null;
+      function showToast(msg, type) {
+        const box = document.getElementById('toast-box');
+        if (!box) return;
+        const errClass = type === 'error' ? ' error' : '';
+        box.innerHTML = `<div class="toast-item${errClass}"><span>✨</span><span>${esc(msg)}</span></div>`;
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          box.innerHTML = '';
+        }, 3200);
+      }
+
+      function grantBadge(badgeId) {
+        if (!user.badges.includes(badgeId)) {
+          user.badges.push(badgeId);
+          persistAll();
+          showToast(`مبارك! حصلتِ على شارة «${badgeId}» 🏅`);
+        }
+      }
+
+      function getPublishedWeeks() {
+        return (db.weeks || []).filter(w => w && w.published !== false);
+      }
+
+      function getCurrentWeek() {
+        const pub = getPublishedWeeks();
+        const active = pub.filter(w => !w.archived);
+        return active.length > 0 ? active[active.length - 1] : (pub[pub.length - 1] || db.weeks[0]);
+      }
+
+      // =====================================================================
+      // التنقل العام
+      // =====================================================================
+      const MENU = [
+        { id: 'home', label: 'الرئيسية' },
+        { id: 'week', label: 'استراحة الأسبوع' },
+        { id: 'sections', label: 'الأقسام الستة' },
+        { id: 'challenges', label: 'التحديات' },
+        { id: 'archive', label: 'الأرشيف' },
+        { id: 'stars', label: 'نجمات الاستراحة' }
+      ];
+
+      function renderHeader() {
+        const sloganEl = document.getElementById('ui-slogan');
+        if (sloganEl) sloganEl.textContent = db.settings.slogan;
+
+        const dNav = document.getElementById('desktop-nav');
+        if (dNav) {
+          dNav.innerHTML = MENU.map(m => {
+            const cls = appState.page === m.id ? 'nav-link active' : 'nav-link';
+            return `<button type="button" class="${cls}" onclick="window.IB.goPage('${m.id}')">${m.label}</button>`;
+          }).join('');
+        }
+
+        const mDrawer = document.getElementById('mobile-drawer');
+        if (mDrawer) {
+          if (appState.mobileOpen) {
+            mDrawer.classList.remove('hidden');
+            mDrawer.innerHTML = MENU.map(m => {
+              const cls = appState.page === m.id ? 'nav-link active' : 'nav-link';
+              return `<button type="button" class="${cls}" style="text-align:right; width:100%;" onclick="window.IB.goPage('${m.id}')">${m.label}</button>`;
+            }).join('');
+          } else {
+            mDrawer.classList.add('hidden');
+          }
+        }
+      }
+
+      function goPage(pageId, subTab) {
+        appState.page = pageId;
+        if (subTab) appState.sectionTab = subTab;
+        appState.mobileOpen = false;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function toggleMobileDrawer() {
+        appState.mobileOpen = !appState.mobileOpen;
+        renderHeader();
+      }
+
+      function copySiteLink() {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            showToast('تم نسخ رابط المنصة لمشاركته مع زميلاتكِ ✨');
+          }).catch(() => {
+            showToast('رابط المنصة جاهز للمشاركة من شريط المتصفح 🌸');
+          });
+        } else {
+          showToast('رابط المنصة جاهز للمشاركة من شريط المتصفح 🌸');
+        }
+      }
+
+      function shareWA(text) {
+        const url = window.location.href;
+        const payload = `${text}\n\n🌸 استراحة مُلهمة | ${db.settings.official.school}\n${url}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(payload)}`, '_blank', 'noopener,noreferrer');
+      }
+
+      // =====================================================================
+      // 1. الصفحة الرئيسية
+      // =====================================================================
+      function viewHome() {
+        const pubWeeks = getPublishedWeeks();
+        const latest = getCurrentWeek();
+        const quotes = db.settings.quotes && db.settings.quotes.length ? db.settings.quotes : [db.settings.slogan];
+        const quoteText = quotes[appState.quoteIdx % quotes.length];
+        const off = db.settings.official;
+
+        const sixSections = [
+          { id: 'culture', badge: 'معرفة', title: 'دقيقة ثقافة', desc: 'معلومات سريعة، حقائق علمية، وسؤال ثقافي مع إظهار الإجابة.', bg: 'linear-gradient(135deg, #FFF5F7, #FFFFFF)' },
+          { id: 'entertainment', badge: 'متعة', title: 'استراحة ترفيه', desc: 'ألغاز ذهنية، تحدي سرعة البديهة، وألعاب كلمات بنتيجة فورية.', bg: 'linear-gradient(135deg, #F8F2FF, #FFFFFF)' },
+          { id: 'pedagogy', badge: 'إلهام صفي', title: 'ومضة تربوية', desc: 'استراتيجيات صفية، إدارة صف، وتحفيز طالبات مع طريقة التطبيق.', bg: 'linear-gradient(135deg, #FFFBEB, #FFFFFF)' },
+          { id: 'development', badge: 'نمو', title: 'تطوير مهني', desc: 'أدوات رقمية وتطبيقات تعليمية وذكاء اصطناعي بروابط مباشرة.', bg: 'linear-gradient(135deg, #EEF2FF, #FFFFFF)' },
+          { id: 'organization', badge: 'تخطيط', title: 'تنظيم وإبداع', desc: 'مخطط أسبوعي تفاعلي محفوظ، نصائح لإدارة الوقت، وقوالب جاهزة.', bg: 'linear-gradient(135deg, #ECFDF5, #FFFFFF)' },
+          { id: 'gratitude', badge: 'إيجابية', title: 'مساحة امتنان', desc: 'رسائل شكر وبطاقات تقدير وحائط لمشاركة العبارات والمقترحات.', bg: 'linear-gradient(135deg, #FDF2F8, #FFFFFF)' }
+        ];
+
+        return `
+          <div class="page-section">
+            <!-- البانر الترحيبي وبطاقة هذا الأسبوع -->
+            <section class="hero-box">
+              <div class="hero-grid">
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                  <div class="pill pill-gold" style="width:fit-content;">
+                    <span>✨</span>
+                    <span>${esc(db.settings.welcomeBadge)}</span>
+                  </div>
+
+                  <h1 style="font-size:clamp(26px, 4vw, 42px); font-weight:900; color:var(--ink-dark); line-height:1.25;">
+                    ${esc(db.settings.platformName)}
+                    <span style="display:block; font-size:clamp(16px, 2.2vw, 22px); color:var(--plum-deep); font-weight:700; margin-top:6px;">
+                      ${esc(db.settings.slogan)}
+                    </span>
+                  </h1>
+
+                  <p style="font-size:15px; color:var(--ink-dark); background:rgba(255,255,255,0.78); padding:14px 18px; border-radius:16px; border:1px solid #FFFFFF; max-width:680px;">
+                    «${esc(db.settings.welcomeText)}»
+                  </p>
+
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding-top:4px;">
+                    <button type="button" class="btn-primary" onclick="window.IB.openWeek('${esc(latest.id)}')">
+                      <span>☕</span>
+                      <span>ابدئي استراحتك</span>
+                    </button>
+
+                    <button type="button" class="btn-secondary" onclick="window.IB.goPage('challenges')">
+                      <span>🏆</span>
+                      <span>ركن التحديات</span>
+                    </button>
+
+                    <div style="display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.88); padding:8px 14px; border-radius:14px; border:1px solid var(--lavender-mist);">
+                      <span style="width:32px; height:32px; border-radius:10px; background:var(--lavender-soft); color:var(--purple-deep); font-weight:900; display:flex; align-items:center; justify-content:center;">
+                        ${pubWeeks.length}
+                      </span>
+                      <div style="font-size:12px;">
+                        <div style="font-weight:800; color:var(--ink-dark);">الأسابيع المنشورة</div>
+                        <div style="color:var(--ink-muted); font-size:11px;">محتوى أسبوعي متجدد</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-800 leading-tight">
-                  ${escapeHtml(platformData.settings.platformName)}
-                  <span class="block sm:inline text-xl sm:text-2xl font-amiri text-[#8E4A65] mt-1">
-                    | ${escapeHtml(platformData.settings.slogan)}
-                  </span>
-                </h1>
-
-                <p class="text-base sm:text-lg text-stone-700 leading-relaxed max-w-2xl bg-white/65 p-4 rounded-2xl border border-white">
-                  «${escapeHtml(platformData.settings.welcomeMessage)}»
-                </p>
-
-                <div class="flex flex-wrap items-center gap-4 pt-2">
-                  <button onclick="state.selectedWeekId='${latestWeek.id}'; navigateTo('week')" class="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-[#9D5C63] to-[#7B5E8B] hover:opacity-95 text-white font-bold text-base shadow-lg shadow-rose-200/70 flex items-center gap-2.5 transition transform hover:-translate-y-0.5">
-                    <span>☕</span>
-                    <span>ابدئي استراحتكِ الآن</span>
-                  </button>
-
-                  <button onclick="navigateTo('challenges')" class="px-6 py-3.5 rounded-2xl bg-white/90 hover:bg-white text-stone-800 font-bold text-sm border border-[#D4AF37]/60 flex items-center gap-2 transition">
-                    <span>🏆</span>
-                    <span>تحدي الأسبوع</span>
-                  </button>
-
-                  <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/85 border border-purple-200/70">
-                    <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-extrabold text-base">
-                      ${pubWeeks.length}
-                    </div>
-                    <div class="text-xs">
-                      <p class="font-bold text-stone-800">الأسابيع المنشورة</p>
-                      <p class="text-stone-500">محتوى متجدد أسبوعياً</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- بطاقة استراحة هذا الأسبوع -->
-              <div class="lg:col-span-4">
-                <div class="glass-card rounded-3xl p-6 border-2 border-[#D4AF37]/45 text-center space-y-4">
-                  <div class="flex items-center justify-between">
-                    <span class="px-3 py-1 rounded-full bg-amber-100/90 text-amber-900 text-xs font-extrabold border border-amber-300/60">
-                      ✨ استراحة هذا الأسبوع
-                    </span>
-                    <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">
-                      ${escapeHtml(latestWeek.dateLabel)}
-                    </span>
+                <!-- بطاقة استراحة هذا الأسبوع -->
+                <div class="card" style="border:2px solid var(--gold-light); text-align:center;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                    <span class="pill pill-gold">✨ استراحة هذا الأسبوع</span>
+                    <span class="pill pill-purple">${esc(latest.label)}</span>
                   </div>
 
-                  <!-- رسم SVG ثلاثي الأبعاد ناعم لفنجان قهوة وكتاب -->
-                  <div class="flex justify-center py-1 animate-float-3d">
-                    <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="60" cy="60" r="54" fill="#FADADD" fill-opacity="0.45"/>
-                      <path d="M34 54H78V72C78 84.1503 68.1503 94 56 94C43.8497 94 34 84.1503 34 72V54Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="2.5"/>
-                      <path d="M78 59H85C89.4183 59 93 62.5817 93 67C93 71.4183 89.4183 75 85 75H78" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
-                      <ellipse cx="56" cy="54" rx="22" ry="5" fill="#E8C5C8"/>
-                      <path d="M47 42C47 37 51 35 51 30" stroke="#9D5C63" stroke-width="2.2" stroke-linecap="round"/>
-                      <path d="M56 40C56 35 60 33 60 28" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round"/>
-                      <path d="M65 42C65 37 69 35 69 30" stroke="#7B5E8B" stroke-width="2.2" stroke-linecap="round"/>
-                      <path d="M26 96H88" stroke="#C5A059" stroke-width="3" stroke-linecap="round"/>
-                    </svg>
+                  <div class="float-anim" style="margin:10px auto; width:88px; height:88px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--pink-soft); border:1px solid var(--gold-light); font-size:40px;">
+                    ☕
                   </div>
 
-                  <h2 class="text-xl font-extrabold text-stone-800">${escapeHtml(latestWeek.title)}</h2>
-                  <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">${escapeHtml(latestWeek.openingText)}</p>
+                  <h2 style="font-size:20px; font-weight:900; color:var(--ink-dark); margin-bottom:6px;">
+                    ${esc(latest.title)}
+                  </h2>
+                  <p style="font-size:13px; color:var(--ink-muted); margin-bottom:16px;">
+                    ${esc(latest.opening)}
+                  </p>
 
-                  <button onclick="state.selectedWeekId='${latestWeek.id}'; navigateTo('week')" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-rose-100 to-purple-100 hover:from-rose-200 hover:to-purple-200 text-stone-800 font-bold text-sm border border-rose-200 transition">
+                  <button type="button" class="btn-secondary" style="width:100%; background:linear-gradient(135deg, var(--pink-soft), var(--lavender-soft));" onclick="window.IB.openWeek('${esc(latest.id)}')">
                     تصفحي محطات الأسبوع ←
                   </button>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          <!-- رسالة تحفيزية متجددة -->
-          <section class="glass-card rounded-2xl p-5 sm:p-6 bg-gradient-to-l from-amber-50/80 via-white to-rose-50/80 border border-amber-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-amber-100/80 text-amber-700 flex items-center justify-center shrink-0 text-xl border border-amber-300/60">
-                🌷
+            <!-- رسالة تحفيزية متجددة -->
+            <section class="card" style="background:linear-gradient(135deg, #FDF7E4, #FFFFFF, #FDECEF); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+              <div style="display:flex; align-items:center; gap:14px; flex:1; min-width:240px;">
+                <div style="width:44px; height:44px; border-radius:14px; background:#FDF2D0; border:1px solid var(--gold-light); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">
+                  🌷
+                </div>
+                <div>
+                  <div style="font-size:12px; font-weight:800; color:#7D5A08;">رسالة تحفيزية متجددة</div>
+                  <p style="font-size:15px; font-weight:800; color:var(--ink-dark); font-family:var(--font-serif); margin-top:2px;">
+                    «${esc(quoteText)}»
+                  </p>
+                </div>
               </div>
+              <button type="button" class="btn-secondary" onclick="window.IB.nextQuote()">
+                <span>↻</span>
+                <span>تغيير الرسالة</span>
+              </button>
+            </section>
+
+            <!-- بطاقات الأقسام الستة -->
+            <section style="display:flex; flex-direction:column; gap:14px;">
               <div>
-                <span class="text-xs font-extrabold text-amber-800 block mb-0.5">رسالة إلهام متجددة لكِ</span>
-                <p class="text-base sm:text-lg font-bold text-stone-800 font-amiri">
-                  «${escapeHtml(currentQuote)}»
-                </p>
+                <h2 style="font-size:22px; font-weight:900; color:var(--ink-dark);">أقسام استراحتكِ الستة</h2>
+                <p style="font-size:13px; color:var(--ink-muted);">اختاري القسم الذي ترغبين باستكشافه بحرية وبدون أي التزامات أو واجبات.</p>
               </div>
-            </div>
-            <button onclick="state.quoteIndex++; renderApp()" class="px-4 py-2 rounded-xl bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold shrink-0 transition">
-              ↻ رسالة أخرى
-            </button>
-          </section>
-
-          <!-- بطاقات الأقسام الستة التفاعلية -->
-          <section class="space-y-5">
-            <div>
-              <h2 class="text-2xl font-extrabold text-stone-800">أقسام استراحتكِ الستة</h2>
-              <p class="text-sm text-stone-500">اختاري المساحة التي تلامس مزاجكِ واهتمامكِ اليوم دون أي التزامات أو واجبات</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              ${sixCards.map(c => `
-                <button onclick="navigateTo('sections', '${c.id}')" class="text-right p-6 rounded-3xl bg-gradient-to-br ${c.bg} border border-stone-200/80 hover:border-[#D4AF37] shadow-2xs hover:shadow-md transition-all group flex flex-col justify-between">
-                  <div>
-                    <div class="flex items-center justify-between mb-3">
-                      <span class="px-3 py-1 rounded-full bg-white/90 text-xs font-extrabold text-stone-700 border border-stone-200/70">${c.badge}</span>
-                      <span class="text-xs font-bold text-stone-400 group-hover:text-amber-700">استكشفي ←</span>
+              <div class="grid-3">
+                ${sixSections.map(s => `
+                  <button type="button" class="card" style="background:${s.bg}; text-align:right; display:flex; flex-direction:column; justify-content:space-between; gap:12px;" onclick="window.IB.goPage('sections', '${s.id}')">
+                    <div>
+                      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                        <span class="pill">${s.badge}</span>
+                        <span style="font-size:12px; font-weight:800; color:var(--plum-deep);">استكشفي ←</span>
+                      </div>
+                      <h3 style="font-size:18px; font-weight:800; color:var(--ink-dark); margin-bottom:6px;">${s.title}</h3>
+                      <p style="font-size:13px; color:var(--ink-muted);">${s.desc}</p>
                     </div>
-                    <h3 class="text-lg font-extrabold text-stone-800 mb-1.5">${c.title}</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed">${c.desc}</p>
-                  </div>
+                  </button>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- قسم أحدث الإضافات -->
+            <section class="card">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+                <h2 style="font-size:20px; font-weight:900; color:var(--ink-dark);">⭐ أحدث الإضافات في المنصة</h2>
+                <button type="button" style="font-size:13px; font-weight:800; color:var(--purple-deep);" onclick="window.IB.goPage('archive')">
+                  عرض الأرشيف الكامل ←
                 </button>
-              `).join('')}
-            </div>
-          </section>
-
-          <!-- قسم أحدث الإضافات -->
-          <section class="glass-card rounded-3xl p-6 sm:p-8">
-            <div class="flex items-center justify-between mb-5">
-              <h2 class="text-xl font-extrabold text-stone-800">⭐ أحدث الإضافات في المنصة</h2>
-              <button onclick="navigateTo('archive')" class="text-xs font-bold text-purple-700 hover:underline">
-                عرض الأرشيف الكامل ←
-              </button>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100">
-                <span class="text-[11px] font-bold text-rose-700 bg-white px-2.5 py-0.5 rounded-full">دقيقة ثقافة</span>
-                <h3 class="font-bold text-stone-800 mt-2">${escapeHtml(platformData.sections.culture[0]?.title || '')}</h3>
-                <p class="text-xs text-stone-600 mt-1 line-clamp-2">${escapeHtml(platformData.sections.culture[0]?.text || '')}</p>
               </div>
-              <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
-                <span class="text-[11px] font-bold text-amber-800 bg-white px-2.5 py-0.5 rounded-full">ومضة تربوية</span>
-                <h3 class="font-bold text-stone-800 mt-2">${escapeHtml(platformData.sections.pedagogy[0]?.title || '')}</h3>
-                <p class="text-xs text-stone-600 mt-1 line-clamp-2">${escapeHtml(platformData.sections.pedagogy[0]?.explanation || '')}</p>
-              </div>
-              <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
-                <span class="text-[11px] font-bold text-purple-700 bg-white px-2.5 py-0.5 rounded-full">تطوير مهني</span>
-                <h3 class="font-bold text-stone-800 mt-2">${escapeHtml(platformData.sections.development[0]?.title || '')}</h3>
-                <p class="text-xs text-stone-600 mt-1 line-clamp-2">${escapeHtml(platformData.sections.development[0]?.description || '')}</p>
-              </div>
-            </div>
-          </section>
-
-          <!-- بطاقة التعريف بالمبادرة والبيانات الرسمية -->
-          <section class="rounded-3xl bg-gradient-to-l from-[#F5F5DC]/85 via-white to-[#E6E6FA]/55 border border-[#D4AF37]/45 p-6 sm:p-8 shadow-2xs">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-stone-200/70 pb-6 mb-6">
-              <div>
-                <span class="px-3 py-1 rounded-full bg-amber-100/85 text-amber-900 text-xs font-bold">
-                  بطاقة تعريف المبادرة الرسمية
-                </span>
-                <h2 class="text-2xl font-extrabold text-stone-800 mt-2">
-                  مبادرة «${escapeHtml(platformData.settings.platformName)}» الرقمية
-                </h2>
-                <p class="text-sm text-stone-600 mt-1">
-                  مساحة رقمية أسبوعية تجمع بين الثقافة والترفيه والتطوير المهني والتوعية التعليمية وتنظيم العمل لمعلمات المدرسة.
-                </p>
-              </div>
-              <button onclick="shareWhatsApp('أدعوكِ لزيارة منصة «استراحة مُلهمة» - استراحة قصيرة.. وأثر يلهم رحلة العطاء.')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 transition">
-                مشاركة المنصة عبر واتساب
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
-              <div class="p-3.5 rounded-2xl bg-white/90 border border-stone-100">
-                <span class="text-xs text-stone-400 block">إدارة التعليم</span>
-                <span class="font-bold text-stone-800">${escapeHtml(info.administration)}</span>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-white/90 border border-stone-100">
-                <spa
+              <div class="grid-3">
+                <div class="card-soft" style="background:#FFF8FA;">
+                  <span class="pill">دقيقة ثقافة</span>
+                  <h3 style="font-size:15px; font-weight:800; margin-top:10px;">${esc(db.sections.culture[0]?.title || '')}</h3>
+                  <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">${esc(db.sections.culture[0]?.text || '')}</p>
+                </div>
+                <div class="card-soft" style="background:#FFFDF5;">
+                  <span class="pill pill-gold">ومضة تربوية</span>
+                  <h3 style="font-size:15px; font-weight:800; margin-top:10px;">${esc(db.sections.pedagogy[0]?.title || '')}</h3>
+                  <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">${esc(db.sections.pedagogy[0]?.explanation || '')}</p>
+                </div>
+                <div class="card-soft" style="background:#F9F5FF;">
+                  <span class="pill pill-purp
