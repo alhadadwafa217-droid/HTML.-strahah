@@ -1,0 +1,1123 @@
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import {
+  Sparkles, BookOpen, Gamepad2, Lightbulb, Rocket, Calendar, Heart,
+  Award, Archive, ShieldCheck, Share2, Copy, Check, Printer, Search,
+  Plus, Edit3, Trash2, Eye, EyeOff, Lock, Unlock, ExternalLink,
+  ChevronLeft, ChevronRight, Star, Trophy, Compass, Coffee, Sun,
+  MessageCircle, Send, Download, Upload, HelpCircle, Clock, CheckCircle2,
+  XCircle, RefreshCw, Menu, X, FileText, Gift, Feather, Layers,
+  Bookmark, ThumbsUp, AlertCircle, Info, Wand2
+} from 'lucide-react';
+import { initializeApp } from 'firebase/app';
+import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'firebase/auth';
+import { getFirestore, doc, setDoc, onSnapshot } from 'firebase/firestore';
+
+// ============================================================================
+// تهيئة Firebase الآمنة مع التوافق التلقائي في حال عدم توفر متغيرات البيئة السحابية
+// ============================================================================
+let db = null;
+let auth = null;
+let isCloudConfigured = false;
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'inspiring-break-jeddah-87';
+
+try {
+  if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+    const firebaseConfig = JSON.parse(__firebase_config);
+    if (firebaseConfig && firebaseConfig.apiKey) {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      isCloudConfigured = true;
+    }
+  }
+} catch (err) {
+  console.warn('Cloud sync not configured, falling back to local persistence:', err);
+  isCloudConfigured = false;
+}
+
+// ============================================================================
+// البيانات الابتدائية الشاملة (4 أسابيع كاملة + 6 أقسام تفاعلية + تحديات)
+// ============================================================================
+const INITIAL_DATA = {
+  settings: {
+    platformName: 'استراحة مُلهمة',
+    platformEn: 'INSPIRING BREAK',
+    slogan: 'استراحة قصيرة.. وأثر يلهم رحلة العطاء.',
+    welcomeHeadline: 'أهلاً بكِ في مساحتكِ الصغيرة للتجديد والإلهام.',
+    welcomeMessage: 'أهلاً بكِ في استراحة مُلهمة.. هنا نمنح العقل فرصة للتجدد، والفكر مساحة للإبداع، والروح لحظة من الإيجابية.',
+    motivationalQuotes: [
+      'أنتِ لا تعلّمين درساً فحسب، أنتِ تزرعين بذرة أملٍ في قلب كل طفلة ستزهر مستقبلاً مشرقاً.',
+      'استراحتكِ القصيرة اليوم هي وقودكِ لعطاءٍ أجمل وأكثر هدوءاً وإبداعاً غداً.',
+      'كل ابتسامة تمنحينها لطالباتكِ هي رسالة طمأنينة تبقى في ذاكرتهن مدى الحياة.',
+      'المعلمة المُلهمة هي التي تتجدد بالمعرفة، وتعتني بروحها كما تعتني بعقول طالباتها.'
+    ],
+    officialInfo: {
+      administration: 'إدارة تعليم جدة',
+      school: 'الطفولة المبكرة بالابتدائية السابعة والثمانون',
+      principal: 'إيمان محمد حكيم',
+      creator: 'عزيزة فارس العمري',
+      role: 'وكيلة الشؤون التعليمية',
+      target: 'معلمات المدرسة',
+      duration: 'فصل دراسي قابل للتجديد'
+    },
+    adminPassword: '2026'
+  },
+  weeks: [
+    {
+      id: 'week-1',
+      number: 1,
+      title: 'بداية مُلهمة',
+      dateLabel: 'الأسبوع الأول',
+      published: true,
+      archived: false,
+      likes: 24,
+      openingText: 'مع إشراقة بداية جديدة، نفتح معاً نافذة من الهدوء والبهجة. تذكري دائماً أن خطواتكِ الصغيرة داخل الفصل تصنع أثراً عظيماً في بناء جيل واثق ومبدع.',
+      culture: {
+        title: 'دماغ الطفل والفضول المعرفي',
+        category: 'حقائق علمية',
+        content: 'هل تعلمين أن دماغ الطفل في مرحلة الطفولة المبكرة يكوّن أكثر من مليون وصلة عصبية جديدة في الثانية الواحدة؟ وأن التفاعل العاطفي الإيجابي من المعلمة يعزز سرعة التعلم والذاكرة طويلة المدى!'
+      },
+      entertainment: {
+        type: 'لغز الأسبوع',
+        question: 'شيءٌ كلما أخذتِ منه كَبُر، وكلما أضفتِ إليه صَغُر.. فما هو؟',
+        options: ['الحفرة', 'العمر', 'الشمعة', 'السحابة'],
+        correctIndex: 0,
+        explanation: 'أحسنتِ! الحفرة كلما أخذنا منها التراب اتسعت وكبرت.'
+      },
+      pedagogy: {
+        title: 'استراتيجية "بطاقة الدخول الصباحية"',
+        method: 'استقبلي طالباتكِ عند باب الفصل بلوحة رموز تعبيرية (ابتسامة، تحية باليد، قلب)، واطلبي من كل طفلة اختيار طريقتها المفضلة للتحية؛ مما يرفع الأمان النفسي والانتماء منذ اللحظة الأولى.'
+      },
+      devTool: {
+        name: 'منصة Wordwall التفاعلية',
+        description: 'أداة رائعة لتصميم ألعاب تعليمية ومسابقات تفاعلية خلال دقائق معدودة تناسب مرحلة الطفولة المبكرة.',
+        url: 'https://wordwall.net/ar'
+      },
+      motivation: 'بدايتكِ الهادئة والمبتسمة هي سرّ يوم دراسي مليء بالحب والإنجاز.'
+    },
+    {
+      id: 'week-2',
+      number: 2,
+      title: 'اكتشفي معلومة',
+      dateLabel: 'الأسبوع الثاني',
+      published: true,
+      archived: false,
+      likes: 31,
+      openingText: 'الفضول هو مفتاح كل اكتشاف جميل! في هذا الأسبوع نأخذكِ في جولة معرفية لطيفة تغذي شغفكِ وتمنحكِ أفكاراً متجددة لبيئتكِ الصفية.',
+      culture: {
+        title: 'اللون الأصفر والذاكرة',
+        category: 'هل تعلمين؟',
+        content: 'تشير دراسات علم النفس التربوي إلى أن استخدام لمسات خفيفة من اللون الأصفر أو الذهبي في البطاقات التعليمية يحفز الانتباه وينشط الذاكرة البصرية لدى المتعلمات دون إجهاد العين.'
+      },
+      entertainment: {
+        type: 'تحدي سرعة البديهة',
+        question: 'إذا كان لديكِ 3 تفاحات وأخذتِ منها تفاحتين، فكم تفاحة أصبحت معكِ؟',
+        options: ['تفاحة واحدة', 'تفاحتان', 'ثلاث تفاحات', 'لا شيء'],
+        correctIndex: 1,
+        explanation: 'رائعة! لأنكِ أخذتِ تفاحتين، فأنتِ تملكين الآن التفاحتين اللتين أخذتِهما!'
+      },
+      pedagogy: {
+        title: 'استراتيجية "الدقيقة الواحدة للتلخيص"',
+        method: 'في نهاية الحصة، اطلبي من الطالبات رسم أو ذكر كلمة واحدة تعبر عن أجمل ما تعلمنه اليوم. تساعد هذه الخطوة على تثبيت المعلومة وتقييم الفهم بسرعة.'
+      },
+      devTool: {
+        name: 'تطبيق Canva للتصميم التعليمي',
+        description: 'قوالب جاهزة ومجانية للمعلمات لتصميم شهادات الشكر، البطاقات الصفية، والعروض التقديمية بلمسة أنثوية جذابة.',
+        url: 'https://www.canva.com/ar_eg/'
+      },
+      motivation: 'كل معلومة جديدة تكتسبينها اليوم تفتح أمامكِ باباً جديداً للإبداع غداً.'
+    },
+    {
+      id: 'week-3',
+      number: 3,
+      title: 'فكري وأبدعي',
+      dateLabel: 'الأسبوع الثالث',
+      published: true,
+      archived: false,
+      likes: 28,
+      openingText: 'الإبداع لا يحتاج إلى إمكانات معقدة، بل يحتاج إلى نظرة مختلفة للأشياء البسيطة. استمتعي هذه الأسبوع بمساحة تحفز خيالكِ التربوي.',
+      culture: {
+        title: 'أول جامعة في التاريخ أسستها امرأة',
+        category: 'معلومات تاريخية وثقافية',
+        content: 'هل تعلمين أن جامعة القرويين في مدينة فاس، التي تُعد أقدم جامعة مستمرة في العالم وفق اليونسكو، أسستها فاطمة الفهرية عام 859م لتكون منارة للعلم والمعرفة؟'
+      },
+      entertainment: {
+        type: 'اختبري ذكاءك',
+        question: 'ما الكلمة التي يبطل معناها إذا نطقنا بها؟',
+        options: ['السر', 'الصمت', 'الهمس', 'الخيال'],
+        correctIndex: 1,
+        explanation: 'إجابة ذكية! الصمت يبطل بمجرد النطق به.'
+      },
+      pedagogy: {
+        title: 'ركن "صندوق المفاجآت التربوي"',
+        method: 'ضعي مجسماً أو بطاقة داخل صندوق مغلق مرتبط بموضوع الدرس، وامنحي الطالبات 3 تلميحات لاكتشاف ما بداخله؛ أسلوب يرفع الحماس والتفكير الاستنتاجي.'
+      },
+      devTool: {
+        name: 'منصة Padlet للحوائط التفاعلية',
+        description: 'مساحة رقمية تشاركية لجمع إبداعات الطالبات أو تبادل الأفكار والملفات بين المعلمات بسهولة تامة.',
+        url: 'https://ar.padlet.com/'
+      },
+      motivation: 'لمستكِ الإبداعية البسيطة تحوّل الدرس العادي إلى ذكرى لا تُنسى.'
+    },
+    {
+      id: 'week-4',
+      number: 4,
+      title: 'معلمة تتطور',
+      dateLabel: 'الأسبوع الرابع',
+      published: true,
+      archived: false,
+      likes: 37,
+      openingText: 'التطور المستمر رحلة هادئة نخطوها بحب نحو التميز. خصصي لنفسكِ هذه الدقائق لتكتشفي أدوات ذكية تختصر وقتكِ وتضاعف أثركِ.',
+      culture: {
+        title: 'قاعدة الـ 15 دقيقة للتعلم الذاتي',
+        category: 'معلومات تربوية',
+        content: 'تخصيص 15 دقيقة فقط يومياً للقراءة أو تعلم مهارة رقمية جديدة يعادل أكثر من 90 ساعة من التطوير المهني سنوياً دون أي ضغط على جدولكِ اليومي!'
+      },
+      entertainment: {
+        type: 'ألغاز ذهنية',
+        question: 'أنا ابن الماء، ولكن إذا وُضعتُ في الماء أموت.. فمن أنا؟',
+        options: ['الثلج', 'الملح', 'السفينة', 'السمكة'],
+        correctIndex: 0,
+        explanation: 'مبدعة! الثلج يتكون من الماء، وإذا وُضع في الماء ذاب واختفى.'
+      },
+      pedagogy: {
+        title: 'استراتيجية "التعزيز بالبطاقات الذهبية"',
+        method: 'امنحي بطاقة تقدير رمزية للطالبة التي تساعد زميلتها أو تحافظ على هدوء المجموعة؛ لتعزيز القيم السلوكية الإيجابية إلى جانب التفوق الدراسي.'
+      },
+      devTool: {
+        name: 'أداة Gamma للعروض الذكية',
+        description: 'أنشئي عروضاً تقديمية تربوية متكاملة ومنسقة بالذكاء الاصطناعي خلال ثوانٍ بمجرد كتابة عنوان الدرس.',
+        url: 'https://gamma.app/'
+      },
+      motivation: 'استثماركِ في تطوير ذاتكِ هو أجمل هدية تقدمينها لمستقبلكِ المهني.'
+    }
+  ],
+  sections: {
+    culture: [
+      {
+        id: 'cul-1',
+        category: 'هل تعلمين؟',
+        title: 'قوة القراءة الجهرية للأطفال',
+        text: 'القراءة الجهرية لمدة 10 دقائق يومياً لطالبات الطفولة المبكرة تزيد حصيلتهن اللغوية بأكثر من 300 ألف كلمة سنوياً وتنمي الخيال العاطفي.',
+        question: 'كم دقيقة يومياً تكفي لإحداث فرق كبير في الحصيلة اللغوية للطفل عند القراءة الجهرية؟',
+        answer: '10 دقائق فقط يومياً من القراءة التفاعلية المعبرة.',
+        likes: 19
+      },
+      {
+        id: 'cul-2',
+        category: 'حقائق علمية',
+        title: 'الضحك والابتسامة في بيئة العمل',
+        text: 'الابتسامة الصادقة تحفز الدماغ على إفراز هرموني الدوبامين والسيروتونين، مما يخفض التوتر فوراً وينقل عدوى الإيجابية إلى المحيطين.',
+        question: 'ما الهرمونات التي يفرزها الدماغ عند الابتسام لتقليل التوتر؟',
+        answer: 'هرمونا الدوبامين والسيروتونين المسؤولان عن السعادة والهدوء.',
+        likes: 25
+      },
+      {
+        id: 'cul-3',
+        category: 'معلومات تربوية',
+        title: 'التعلم باللعب في الطفولة المبكرة',
+        text: 'اللعب الموجه ليس ترفيهاً فحسب، بل هو اللغة الطبيعية التي يبني بها الطفل مفاهيمه الرياضية واللغوية والاجتماعية بعمق.',
+        question: 'لماذا يُعد اللعب الموجه أساسياً في الطفولة المبكرة؟',
+        answer: 'لأنه اللغة الطبيعية التي يكتسب بها الطفل المفاهيم المعرفية والاجتماعية دون رهبة.',
+        likes: 22
+      },
+      {
+        id: 'cul-4',
+        category: 'معلومة اليوم',
+        title: 'فن الاستراحة الذهنية القصيرة',
+        text: 'أخذ استراحة ذهنية مدتها 5 دقائق بعيداً عن الشاشات بعد كل 45 دقيقة عمل يعيد تركيز الدماغ بنسبة تصل إلى 40%.',
+        question: 'كم نسبة استعادة التركيز بعد استراحة ذهنية قصيرة لمدة 5 دقائق؟',
+        answer: 'تصل إلى 40% من تجدد النشاط الذهني والتركيز.',
+        likes: 17
+      }
+    ],
+    entertainment: [
+      {
+        id: 'ent-1',
+        type: 'لغز الأسبوع',
+        title: 'لغز التمر والعدد',
+        question: 'ما هو الشيء الذي يمشي بلا أرجل ويبكي بلا عيون؟',
+        options: ['السحاب', 'النهر', 'الرياح', 'القلم'],
+        correctIndex: 0,
+        hint: 'تراه في السماء حاملاً للخير والمطر.',
+        feedback: 'عبقرية! السحاب يسير في السماء ويمطر كأنه يبكي.'
+      },
+      {
+        id: 'ent-2',
+        type: 'اختبري ذكاءك',
+        title: 'تحدي الأرقام السريع',
+        question: 'في سباق للجري، تجاوزتِ المتسابقة التي في المركز الثاني.. فما هو مركزكِ الآن؟',
+        options: ['المركز الأول', 'المركز الثاني', 'المركز الثالث', 'الأخير'],
+        correctIndex: 1,
+        hint: 'ركزي في موقع المتسابقة التي تجاوزتِها!',
+        feedback: 'دقيقة الملاحظة! عندما تتجاوزين صاحبة المركز الثاني، تأخذين مكانها في المركز الثاني.'
+      },
+      {
+        id: 'ent-3',
+        type: 'ألعاب الكلمات',
+        title: 'كلمة السر التربوية',
+        question: 'كلمة من 5 حروف، إذا حذفتِ أول حرفين أصبحت (علم)، وإذا أبقيتِها كاملة فهي أساس مهنتنا.. ما هي؟',
+        options: ['معلمة', 'تعليم', 'علوم', 'أعلام'],
+        correctIndex: 0,
+        hint: 'تبدأ بحرف الميم وتنتهي بالتاء المربوطة.',
+        feedback: 'رائعة يا معلمة! كلمة (معلمة) إذا حذفنا (مـ) والتاء أصبحت (علم).'
+      },
+      {
+        id: 'ent-4',
+        type: 'تحديات الذاكرة والملاحظة',
+        title: 'اكتشفي المختلف',
+        question: 'أي من الكلمات التالية لا ينتمي للمجموعة من حيث المعنى؟ (وردة – ياسمين – نرجس – فراشة)',
+        options: ['وردة', 'ياسمين', 'نرجس', 'فراشة'],
+        correctIndex: 3,
+        hint: 'ثلاث منها أزهار وواحدة كائن حي يطير.',
+        feedback: 'أحسنتِ! الفراشة هي الكائن الطائر بينما البقية أزهار عطرة.'
+      }
+    ],
+    pedagogy: [
+      {
+        id: 'ped-1',
+        category: 'استراتيجية تعليمية في دقيقة',
+        title: 'استراتيجية "أعواد المثلجات الملونة"',
+        explanation: 'ضمان العدالة في مشاركة جميع الطالبات وإبقاء الجميع في حالة استعداد وانتباه طوال الحصة.',
+        application: 'اكتبي اسم كل طالبة على عود خشبي ملون وضعيه في كوب أنيق. اسحبي عوداً عشوائياً عند طرح السؤال، ثم ضعي العود في كوب "تمت المشاركة".',
+        likes: 34
+      },
+      {
+        id: 'ped-2',
+        category: 'فكرة لإدارة الصف',
+        title: 'إشارة "جرس الهدوء اللطيف"',
+        explanation: 'ضبط إيقاع الصف والانتقال بين الأنشطة دون رفع الصوت أو إجهاد الحبال الصوتية للمعلمة.',
+        application: 'استخدمي جرساً صغيراً ناعم الصوت أو تصفيقة إيقاعية متفق عليها (تصفيقتان ثم صمت)، فتستجيب الطالبات فوراً بابتسامة وهدوء.',
+        likes: 29
+      },
+      {
+        id: 'ped-3',
+        category: 'أساليب تحفيز الطالبات',
+        title: 'شجرة الإنجاز الصفية',
+        explanation: 'تعزيز روح التعاون والعمل الجماعي بين الطالبات بدلاً من التنافس الفردي المرهق.',
+        application: 'علّقي مجسم شجرة ورقية في الصف، وكلما أتمت المجموعة مهمة بنجاح تضيف ورقة أو زهرة ملونة على الشجرة حتى تزهر بالكامل.',
+        likes: 41
+      },
+      {
+        id: 'ped-4',
+        category: 'علاج ضعف التحصيل',
+        title: 'بطاقات "خطوة بخطوة" البصرية',
+        explanation: 'تبسيط المهارات الأساسية للطالبات اللاتي يحتجن دعماً إضافياً عبر التدرج البصري.',
+        application: 'قسّمي المهارة إلى 3 بطاقات مصورة صغيرة؛ عند إتقان البطاقة الأولى تنتقل الطالبة للثانية مع تعزيز فوري.',
+        likes: 27
+      }
+    ],
+    development: [
+      {
+        id: 'dev-1',
+        category: 'أداة رقمية من الأسبوع',
+        title: 'منصة Wordwall للأنشطة التفاعلية',
+        description: 'تصميم عجلة الحظ، المطابقة، وفرز المجموعات بواجهة عربية جذابة ومناسبة للسبورة الذكية.',
+        url: 'https://wordwall.net/ar',
+        tip: 'استخدمي قالب "عجلة الأسماء" لاختيار الطالبات بطريقة مشوقة.'
+      },
+      {
+        id: 'dev-2',
+        category: 'توظيف الذكاء الاصطناعي في التعليم',
+        title: 'تصميم قصص مصورة للطفولة المبكرة',
+        description: 'يمكنكِ توليد قصص تربوية هادفة بأسماء طالباتكِ لتعزيز قيمة سلوكية معينة في دقائق.',
+        url: 'https://www.canva.com/ar_eg/',
+        tip: 'اجعلي القصة قصيرة من 4 مشاهد بألوان هادئة ورسومات واضحة.'
+      },
+      {
+        id: 'dev-3',
+        category: 'مهارة مهنية',
+        title: 'فن التغذية الراجعة الإيجابية',
+        description: 'التركيز على مدح الجهد والخطوات التي بذلتها الطالبة (أعجبني تركيزكِ وتنظيمكِ) بدلاً من المدح العام فقط.',
+        url: 'https://www.edutopia.org/',
+        tip: 'استبدلي عبارة "أحسنتِ" بعبارة "أعجبتني طريقتكِ في ترتيب الحروف".'
+      },
+      {
+        id: 'dev-4',
+        category: 'تطبيق يستحق التجربة',
+        title: 'ClassDojo لإدارة السلوك والتواصل',
+        description: 'تطبيق ممتع بشخصيات كرتونية لطيفة لتعزيز السلوك الإيجابي ومشاركة الإنجازات.',
+        url: 'https://www.classdojo.com/',
+        tip: 'فعّلي المؤقت البصري المدمج في التطبيق لتنظيم وقت الأنشطة الصفية.'
+      }
+    ],
+    organization: {
+      tips: [
+        {
+          id: 'org-1',
+          category: 'إدارة الوقت',
+          title: 'قاعدة الدقيقتين للمهام السريعة',
+          description: 'أي مهمة مدرسية أو إدارية تستغرق أقل من دقيقتين (مثل الرد على رسالة أو توقيع نموذج) أنجزيها فوراً ولا تؤجليها لقائمة المهام.'
+        },
+        {
+          id: 'org-2',
+          category: 'ترتيب الأولويات',
+          title: 'مصفوفة الأولويات الذكية (أهم 3 مهام)',
+          description: 'اختاري في بداية كل يوم 3 مهام أساسية فقط يجب إنجازها؛ فإنجاز 3 مهام بتركيز يمنحكِ شعوراً رائعاً بالرضا دون إرهاق.'
+        },
+        {
+          id: 'org-3',
+          category: 'تقليل المهام المتكررة',
+          title: 'بنك القوالب الجاهزة',
+          description: 'احتفظي بمجلد خاص يضم قوالب تحضير جاهزة، شهادات شكر، ورسائل ترحيب لتعدلي عليها بسرعة بدلاً من البدء من الصفر كل مرة.'
+        }
+      ],
+      templates: [
+        {
+          id: 'tpl-1',
+          title: 'قالب تخطيط الأسبوع الدراسي للمعلمة',
+          desc: 'جدول منظم لتوزيع الأهداف، الوسائل، وأهم المهام اليومية بوضوح.',
+          items: ['الأحد: تهيئة الأسبوع وتحديد الأهداف الأساسية', 'الاثنين: تنفيذ النشاط التفاعلي ومتابعة المجموعات', 'الثلاثاء: تعزيز المهارات وتقديم التغذية الراجعة', 'الأربعاء: تقييم مرحلي وتوثيق الإنجازات', 'الخميس: مراجعة ممتعة وتكريم نجمات الأسبوع']
+        },
+        {
+          id: 'tpl-2',
+          title: 'قائمة التحقق من جاهزية البيئة الصفية',
+          desc: 'بطاقة مراجعة سريعة تضمن بيئة صفية جاذبة وآمنة.',
+          items: ['ترتيب الأركان التعليمية والوسائل البصرية', 'تحديث لوحة التعزيز ولوحة نجمات الأسبوع', 'تجهيز البطاقات والأدوات للأنشطة الجماعية', 'التأكد من وضوح الإضاءة والتهوية المريحة']
+        }
+      ]
+    },
+    gratitude: {
+      weekMessage: 'إلى كل معلمة تمنح من وقتها وقلبها وابتسامتها لتصنع فرقاً في حياة صغيراتنا.. شكراً لعطائكِ الذي لا ينضب، فأنتِ نبض المدرسة وسرّ تميزها.',
+      appreciationCards: [
+        {
+          id: 'grat-1',
+          title: 'بطاقة شكر وتقدير',
+          text: 'شكراً لروحكِ المتعاونة وابتسامتكِ التي تنشر السكينة في أرجاء المدرسة كل صباح.',
+          author: 'إدارة المدرسة'
+        },
+        {
+          id: 'grat-2',
+          title: 'عبارة ملهمة',
+          text: 'العطاء الصادق كالعطر، يترك أثره الجميل في كل مكان يمر به دون ضجيج.',
+          author: 'استراحة مُلهمة'
+        },
+        {
+          id: 'grat-3',
+          title: 'تقدير خاص',
+          text: 'جهودكِ المخلصة في رعاية وبناء عقول الطفولة المبكرة محل فخر واعتزاز دائم.',
+          author: 'وكيلة الشؤون التعليمية'
+        }
+      ],
+      wallMessages: [
+        {
+          id: 'wall-1',
+          sender: 'معلمة الطفولة المبكرة',
+          type: 'كلمة جميلة',
+          message: 'مبادرة استراحة مُلهمة أصبحت محطتي المفضلة كل أسبوع لتجديد طاقتي وابتسامتي، شكراً من القلب.',
+          date: 'هذا الأسبوع'
+        },
+        {
+          id: 'wall-2',
+          sender: 'أ. نورة',
+          type: 'فكرة للأسبوع القادم',
+          message: 'أقترح إضافة فقرة لأجمل كتاب تربوي مختصر أو قصة ملهمة قصيرة للمعلمات.',
+          date: 'منذ يومين'
+        }
+      ]
+    }
+  },
+  challenges: [
+    {
+      id: 'ch-1',
+      title: 'تحدي المعلمة المُلهمة الشامل',
+      badgeAwarded: 'نجمة التحدي',
+      questions: [
+        {
+          q: 'ما هو العامل الأهم الذي يعزز الأمان النفسي لطالبات الطفولة المبكرة عند دخول الفصل؟',
+          options: [
+            'الاستقبال الدافئ والابتسامة والتواصل الإيجابي',
+            'البدء الفوري بالواجبات الكتابية',
+            'الصمت التام طوال اليوم الدراسي'
+          ],
+          correct: 0,
+          explain: 'الاستقبال الدافئ يفتح بوابة الأمان النفسي والاستعداد للتعلم لدى الطفلة.'
+        },
+        {
+          q: 'أي مما يلي يُعد من فوائد الاستراحة الذهنية القصيرة للمعلمة؟',
+          options: [
+            'زيادة التشتت الذهني',
+            'تجديد التركيز وتخفيف الإجهاد ورفع الإبداع',
+            'تأخير إنجاز المهام'
+          ],
+          correct: 1,
+          explain: 'الاستراحة القصيرة الواعية تعيد شحن الطاقة الذهنية وتزيد الإنتاجية.'
+        },
+        {
+          q: 'في استراتيجية "أعواد المثلجات"، ما الهدف التربوي الأساسي من استخدامها؟',
+          options: [
+            'تزيين طاولة المعلمة فقط',
+            'تحقيق العدالة في المشاركة وإبقاء جميع الطالبات في حالة انتباه',
+            'إلغاء العمل الجماعي'
+          ],
+          correct: 1,
+          explain: 'تضمن مشاركة الجميع بعدالة وتحفز الانتباه المستمر دون قلق.'
+        },
+        {
+          q: 'لغز سريع: ما الشيء الذي يكتب ولا يقرأ؟',
+          options: ['القلم', 'الكتاب', 'السبورة', 'الدفتر'],
+          correct: 0,
+          explain: 'القلم يكتب الكلمات لكنه لا يقرؤها!'
+        }
+      ]
+    }
+  ]
+};
+
+const ALL_BADGES = [
+  { id: 'قارئة متميزة', title: 'قارئة متميزة', desc: 'لتصفحكِ المعلومات الثقافية والومضات التربوية بشغف.', icon: 'BookOpen', color: 'from-pink-200 to-rose-100 text-rose-700 border-rose-300' },
+  { id: 'صاحبة فكر', title: 'صاحبة فكر', desc: 'لمشاركتكِ الإيجابية وتفاعلكِ المُلهم في المنصة.', icon: 'Lightbulb', color: 'from-purple-200 to-indigo-100 text-purple-700 border-purple-300' },
+  { id: 'مبدعة الأسبوع', title: 'مبدعة الأسبوع', desc: 'لتنظيمكِ الأسبوعي واستكشافكِ أدوات التطوير المهني.', icon: 'Sparkles', color: 'from-amber-200 to-yellow-100 text-amber-800 border-amber-300' },
+  { id: 'نجمة التحدي', title: 'نجمة التحدي', desc: 'لاجتيازكِ تحدي المعلمة المُلهمة بنجاح وتألق.', icon: 'Trophy', color: 'from-emerald-100 to-teal-50 text-teal-800 border-teal-300' }
+];
+
+// ============================================================================
+// المكون الرئيسي للمنصة
+// ============================================================================
+export default function App() {
+  // حالة البيانات الرئيسية للمنصة
+  const [platformData, setPlatformData] = useState(() => {
+    try {
+      const saved = localStorage.getItem('inspiring_break_data_v1');
+      if (saved) {
+        return JSON.parse(saved);
+      }
+    } catch (e) {
+      console.error('Error reading local storage:', e);
+    }
+    return INITIAL_DATA;
+  });
+
+  // حالة تفاعل الزائرة (المعلمة) المحلية (الشارات، المخطط الأسبوعي، الإعجابات)
+  const [userProgress, setUserProgress] = useState(() => {
+    try {
+      const saved = localStorage.getItem('inspiring_break_user_v1');
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return {
+      earnedBadges: ['قارئة متميزة'],
+      likedIds: [],
+      weeklyTasks: [
+        { id: 1, text: 'تطبيق استراتيجية بطاقة الدخول الصباحية', done: true },
+        { id: 2, text: 'تجربة تصميم نشاط تفاعلي قصير للطالبات', done: false },
+        { id: 3, text: 'تخصيص 15 دقيقة للقراءة والاسترخاء', done: false }
+      ],
+      teacherName: ''
+    };
+  });
+
+  // حالات التنقل والواجهة
+  const [activeTab, setActiveTab] = useState('home'); // home | week | sections | challenges | archive | stars | admin
+  const [activeSectionSubTab, setActiveSectionSubTab] = useState('culture');
+  const [selectedWeekId, setSelectedWeekId] = useState('week-4');
+  const [quoteIndex, setQuoteIndex] = useState(0);
+  const [toast, setToast] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // حالات المزامنة السحابية (Firebase)
+  const [fbUser, setFbUser] = useState(null);
+  const [cloudSynced, setCloudSynced] = useState(false);
+
+  // حالات التفاعل داخل الأقسام
+  const [revealedCultureAnswers, setRevealedCultureAnswers] = useState({});
+  const [entAnswers, setEntAnswers] = useState({});
+  const [newTaskText, setNewTaskText] = useState('');
+  const [wallForm, setWallForm] = useState({ sender: '', type: 'كلمة جميلة', message: '' });
+
+  // حالات التحديات والمسابقات
+  const [quizStep, setQuizStep] = useState(0);
+  const [quizAnswers, setQuizAnswers] = useState({});
+  const [quizFinished, setQuizFinished] = useState(false);
+
+  // حالات الأرشيف
+  const [archiveSearch, setArchiveSearch] = useState('');
+  const [archiveFilter, setArchiveFilter] = useState('all');
+
+  // حالات الشهادات والتكريم
+  const [certName, setCertName] = useState('');
+  const [certType, setCertType] = useState('شهادة مشاركة وتفاعل');
+
+  // حالات لوحة الإدارة
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [adminPassInput, setAdminPassInput] = useState('');
+  const [adminSubTab, setAdminSubTab] = useState('weeks'); // weeks | content | settings | wall | backup
+  const [editingWeek, setEditingWeek] = useState(null);
+  const [newContentForm, setNewContentForm] = useState({
+    section: 'culture',
+    category: 'هل تعلمين؟',
+    title: '',
+    text: '',
+    question: '',
+    answer: '',
+    url: ''
+  });
+
+  // ==========================================================================
+  // التأثيرات الجانبية (Firebase Auth + Snapshot + LocalStorage Backup)
+  // ==========================================================================
+  useEffect(() => {
+    if (!isCloudConfigured || !auth) return;
+    const initAuth = async () => {
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.warn('Firebase auth error:', err);
+      }
+    };
+    initAuth();
+    const unsub = onAuthStateChanged(auth, (u) => setFbUser(u));
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
+    if (!isCloudConfigured || !db || !fbUser) return;
+    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'platformState', 'main');
+    const unsub = onSnapshot(
+      docRef,
+      (snap) => {
+        if (snap.exists()) {
+          const remoteData = snap.data();
+          if (remoteData && remoteData.weeks) {
+            setPlatformData(remoteData);
+            setCloudSynced(true);
+          }
+        } else {
+          // تهيئة المستند السحابي لأول مرة
+          setDoc(docRef, platformData).catch(() => {});
+        }
+      },
+      (err) => {
+        console.warn('Firestore snapshot error:', err);
+        setCloudSynced(false);
+      }
+    );
+    return () => unsub();
+  }, [fbUser]);
+
+  // حفظ التغييرات محلياً وسحابياً
+  const persistPlatformData = async (updatedData) => {
+    setPlatformData(updatedData);
+    try {
+      localStorage.setItem('inspiring_break_data_v1', JSON.stringify(updatedData));
+    } catch (e) {
+      console.error('LocalStorage save failed:', e);
+    }
+    if (isCloudConfigured && db && fbUser) {
+      try {
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'platformState', 'main');
+        await setDoc(docRef, updatedData);
+        setCloudSynced(true);
+      } catch (err) {
+        console.warn('Cloud save failed, kept locally:', err);
+      }
+    }
+  };
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('inspiring_break_user_v1', JSON.stringify(userProgress));
+    } catch (e) {}
+  }, [userProgress]);
+
+  // تدوير الرسالة التحفيزية تلقائياً كل 12 ثانية
+  useEffect(() => {
+    const quotes = platformData.settings.motivationalQuotes || [];
+    if (quotes.length <= 1) return;
+    const timer = setInterval(() => {
+      setQuoteIndex((prev) => (prev + 1) % quotes.length);
+    }, 12000);
+    return () => clearInterval(timer);
+  }, [platformData.settings.motivationalQuotes]);
+
+  // إشعار لطيف مخصص (بديل alert)
+  const showToast = (msg, type = 'success') => {
+    setToast({ msg, type });
+    setTimeout(() => setToast(null), 3500);
+  };
+
+  // منح شارة افتراضية للمعلمة
+  const unlockBadge = (badgeName) => {
+    setUserProgress((prev) => {
+      if (prev.earnedBadges.includes(badgeName)) return prev;
+      showToast(`مبارك! حصلتِ على شارة «${badgeName}» ✨`, 'badge');
+      return { ...prev, earnedBadges: [...prev.earnedBadges, badgeName] };
+    });
+  };
+
+  // الأسابيع المنشورة مرتبة
+  const publishedWeeks = useMemo(() => {
+    return (platformData.weeks || []).filter((w) => w.published);
+  }, [platformData.weeks]);
+
+  const currentLatestWeek = useMemo(() => {
+    const active = publishedWeeks.filter((w) => !w.archived);
+    return active.length > 0 ? active[active.length - 1] : publishedWeeks[publishedWeeks.length - 1] || platformData.weeks[0];
+  }, [publishedWeeks, platformData.weeks]);
+
+  const activeWeekObj = useMemo(() => {
+    return publishedWeeks.find((w) => w.id === selectedWeekId) || currentLatestWeek;
+  }, [publishedWeeks, selectedWeekId, currentLatestWeek]);
+
+  // التفاعل: إعجاب
+  const handleLikeWeek = (weekId) => {
+    const alreadyLiked = userProgress.likedIds.includes(weekId);
+    const updatedWeeks = platformData.weeks.map((w) =>
+      w.id === weekId ? { ...w, likes: (w.likes || 0) + (alreadyLiked ? -1 : 1) } : w
+    );
+    persistPlatformData({ ...platformData, weeks: updatedWeeks });
+    setUserProgress((prev) => ({
+      ...prev,
+      likedIds: alreadyLiked ? prev.likedIds.filter((id) => id !== weekId) : [...prev.likedIds, weekId]
+    }));
+    if (!alreadyLiked) showToast('شكراً لتفاعلكِ اللطيف 💗');
+  };
+
+  // المشاركة عبر الواتساب ونسخ الرابط
+  const handleShareWhatsApp = (text) => {
+    const url = window.location.href;
+    const fullMessage = `${text}\n\n🌸 استراحة مُلهمة | ${platformData.settings.officialInfo.school}\n${url}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(fullMessage)}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleCopyLink = () => {
+    navigator.clipboard?.writeText(window.location.href);
+    showToast('تم نسخ رابط المنصة لمشاركته مع زميلاتكِ ✨');
+  };
+
+  // إضافة مشاركة في مساحة الامتنان
+  const handleAddWallPost = (e) => {
+    e.preventDefault();
+    if (!wallForm.message.trim()) return;
+    const newPost = {
+      id: `wall-${Date.now()}`,
+      sender: wallForm.sender.trim() || 'معلمة مُلهمة',
+      type: wallForm.type,
+      message: wallForm.message.trim(),
+      date: 'الآن'
+    };
+    const updatedData = {
+      ...platformData,
+      sections: {
+        ...platformData.sections,
+        gratitude: {
+          ...platformData.sections.gratitude,
+          wallMessages: [newPost, ...platformData.sections.gratitude.wallMessages]
+        }
+      }
+    };
+    persistPlatformData(updatedData);
+    setWallForm({ sender: '', type: 'كلمة جميلة', message: '' });
+    unlockBadge('صاحبة فكر');
+    showToast('تمت إضافة كلمتكِ الجميلة إلى لوحة الامتنان 🌸');
+  };
+
+  // ==========================================================================
+  // دوال لوحة الإدارة (عزيزة فارس العمري)
+  // ==========================================================================
+  const handleAdminLogin = (e) => {
+    e.preventDefault();
+    if (adminPassInput === (platformData.settings.adminPassword || '2026')) {
+      setIsAdminAuthenticated(true);
+      setAdminPassInput('');
+      showToast('أهلاً بكِ أ. عزيزة فارس العمري في لوحة الإدارة 🌷');
+    } else {
+      showToast('كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى', 'error');
+    }
+  };
+
+  const handleSaveWeek = (weekObj) => {
+    const exists = platformData.weeks.some((w) => w.id === weekObj.id);
+    const updatedWeeks = exists
+      ? platformData.weeks.map((w) => (w.id === weekObj.id ? weekObj : w))
+      : [...platformData.weeks, weekObj];
+    persistPlatformData({ ...platformData, weeks: updatedWeeks });
+    setEditingWeek(null);
+    showToast('تم حفظ بيانات الأسبوع ونشرها بنجاح ✨');
+  };
+
+  const handleDeleteWeek = (id) => {
+    if (platformData.weeks.length <= 1) {
+      showToast('يجب الإبقاء على أسبوع واحد على الأقل في المنصة', 'error');
+      return;
+    }
+    const updatedWeeks = platformData.weeks.filter((w) => w.id !== id);
+    persistPlatformData({ ...platformData, weeks: updatedWeeks });
+    showToast('تم حذف الأسبوع بنجاح');
+  };
+
+  const handleToggleWeekPublish = (id) => {
+    const updatedWeeks = platformData.weeks.map((w) =>
+      w.id === id ? { ...w, published: !w.published } : w
+    );
+    persistPlatformData({ ...platformData, weeks: updatedWeeks });
+    showToast('تم تحديث حالة النشر');
+  };
+
+  const handleToggleWeekArchive = (id) => {
+    const updatedWeeks = platformData.weeks.map((w) =>
+      w.id === id ? { ...w, archived: !w.archived } : w
+    );
+    persistPlatformData({ ...platformData, weeks: updatedWeeks });
+    showToast('تم تحديث حالة الأرشفة');
+  };
+
+  const handleAddSectionItem = (e) => {
+    e.preventDefault();
+    if (!newContentForm.title.trim()) return;
+    const sec = newContentForm.section;
+    const updatedSections = { ...platformData.sections };
+
+    if (sec === 'culture') {
+      updatedSections.culture = [
+        {
+          id: `cul-${Date.now()}`,
+          category: newContentForm.category || 'معلومة اليوم',
+          title: newContentForm.title,
+          text: newContentForm.text,
+          question: newContentForm.question || 'ما أبرز فائدة تربوية في هذه المعلومة؟',
+          answer: newContentForm.answer || 'تطبيقها بوعي يعزز جودة التعلم وروح الإيجابية.',
+          likes: 1
+        },
+        ...updatedSections.culture
+      ];
+    } else if (sec === 'pedagogy') {
+      updatedSections.pedagogy = [
+        {
+          id: `ped-${Date.now()}`,
+          category: newContentForm.category || 'ومضة تربوية',
+          title: newContentForm.title,
+          explanation: newContentForm.text,
+          application: newContentForm.answer || 'تُطبق خلال الأنشطة الصفية بأسلوب تفاعلي مبسط.',
+          likes: 1
+        },
+        ...updatedSections.pedagogy
+      ];
+    } else if (sec === 'development') {
+      updatedSections.development = [
+        {
+          id: `dev-${Date.now()}`,
+          category: newContentForm.category || 'أداة رقمية',
+          title: newContentForm.title,
+          description: newContentForm.text,
+          url: newContentForm.url || 'https://www.canva.com',
+          tip: newContentForm.answer || 'جربي توظيفها في تحضيركِ الأسبوعي.'
+        },
+        ...updatedSections.development
+      ];
+    }
+
+    persistPlatformData({ ...platformData, sections: updatedSections });
+    setNewContentForm({ section: sec, category: '', title: '', text: '', question: '', answer: '', url: '' });
+    showToast('تمت إضافة البطاقة الجديدة للقسم بنجاح 🌸');
+  };
+
+  const handleExportJSON = () => {
+    const blob = new Blob([JSON.stringify(platformData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `inspiring-break-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('تم تحميل نسخة احتياطية من محتوى المنصة');
+  };
+
+  const handleImportJSON = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed && parsed.weeks && parsed.settings) {
+          persistPlatformData(parsed);
+          showToast('تم استعادة بيانات المنصة بنجاح ✨');
+        } else {
+          showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+        }
+      } catch {
+        showToast('حدث خطأ أثناء قراءة الملف', 'error');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  // ==========================================================================
+  // عناصر التصفح الرئيسية
+  // ==========================================================================
+  const navItems = [
+    { id: 'home', label: 'الرئيسية', icon: Sun },
+    { id: 'week', label: 'استراحة الأسبوع', icon: Coffee },
+    { id: 'sections', label: 'الأقسام الستة', icon: Layers },
+    { id: 'challenges', label: 'التحديات', icon: Trophy },
+    { id: 'archive', label: 'الأرشيف', icon: Archive },
+    { id: 'stars', label: 'نجمات الاستراحة', icon: Award }
+  ];
+
+  const sectionTabs = [
+    { id: 'culture', label: 'دقيقة ثقافة', icon: BookOpen, color: 'bg-rose-100 text-rose-700 border-rose-200' },
+    { id: 'entertainment', label: 'استراحة ترفيه', icon: Gamepad2, color: 'bg-purple-100 text-purple-700 border-purple-200' },
+    { id: 'pedagogy', label: 'ومضة تربوية', icon: Lightbulb, color: 'bg-amber-100 text-amber-800 border-amber-200' },
+    { id: 'development', label: 'تطوير مهني', icon: Rocket, color: 'bg-indigo-100 text-indigo-700 border-indigo-200' },
+    { id: 'organization', label: 'تنظيم وإبداع', icon: Calendar, color: 'bg-teal-100 text-teal-800 border-teal-200' },
+    { id: 'gratitude', label: 'مساحة امتنان', icon: Heart, color: 'bg-pink-100 text-pink-700 border-pink-200' }
+  ];
+
+  // ==========================================================================
+  // واجهة المستخدم الكاملة (RTL)
+  // ==========================================================================
+  return (
+    <div dir="rtl" className="min-h-screen bg-[#FAF8F5] text-stone-800 font-sans selection:bg-rose-200 selection:text-rose-900 flex flex-col">
+      {/* أنماط مخصصة للخطوط والطباعة واللمسات الجمالية */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:ital,wght@0,700;1,400&display=swap');
+        body, .font-sans { font-family: 'Tajawal', sans-serif; }
+        .font-serif-ar { font-family: 'Amiri', serif; }
+        @keyframes floatSlow {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+        .card-soft {
+          background: rgba(255, 255, 255, 0.92);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(212, 175, 55, 0.22);
+          box-shadow: 0 10px 30px -10px rgba(180, 140, 160, 0.14);
+        }
+        .gold-border { border-color: #D4AF37; }
+        .gold-text { color: #B8860B; }
+        @media print {
+          .no-print { display: none !important; }
+          body { background: #fff !important; }
+          .print-area { box-shadow: none !important; border: 2px solid #D4AF37 !important; }
+        }
+      `}</style>
+
+      {/* إشعار منبثق لطيف */}
+      {toast && (
+        <div className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 no-print animate-bounce">
+          <div className={`px-5 py-3 rounded-full shadow-xl border flex items-center gap-2.5 text-sm font-bold ${
+            toast.type === 'error'
+              ? 'bg-red-50 text-red-800 border-red-200'
+              : toast.type === 'badge'
+              ? 'bg-gradient-to-r from-amber-100 via-rose-100 to-purple-100 text-stone-900 border-amber-300'
+              : 'bg-white text-stone-800 border-rose-200'
+          }`}>
+            <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+            <span>{toast.msg}</span>
+          </div>
+        </div>
+      )}
+
+      {/* ==================================================================== */}
+      {/* الشريط العلوي للمنصة (Header & Navigation) */}
+      {/* ==================================================================== */}
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm no-print">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 md:h-20">
+            {/* الشعار واسم المنصة */}
+            <button
+              onClick={() => setActiveTab('home')}
+              className="flex items-center gap-3 text-right group focus:outline-none"
+            >
+              <div className="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-[#FADADD] via-[#E6E6FA] to-[#F5F5DC] border border-[#D4AF37]/40 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <Feather className="w-6 h-6 text-[#9D5C63]" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-lg md:text-xl font-extrabold bg-gradient-to-l from-[#8E4A65] via-[#6B5B95] to-[#B8860B] bg-clip-text text-transparent">
+                    {platformData.settings.platformName}
+                  </h1>
+                  <span className="hidden sm:inline-block text-[10px] tracking-widest font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
+                    {platformData.settings.platformEn}
+                  </span>
+                </div>
+                <p className="text-[11px] md:text-xs text-stone-500 font-medium">
+                  {platformData.settings.slogan}
+                </p>
+              </div>
+            </button>
+
+            {/* قائمة التنقل لسطح المكتب */}
+            <nav className="hidden lg:flex items-center gap-1.5">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveTab(item.id)}
+                    className={`px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all ${
+                      isActive
+                        ? 'bg-gradient-to-l from-rose-100 to-purple-100 text-[#6B4258] border border-rose-200/80 shadow-xs'
+                        : 'text-stone-600 hover:bg-rose-50/60 hover:text-stone-900'
+                    }`}
+                  >
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#B8860B]' : 'text-stone-400'}`} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* أزرار سريعة (المشاركة + دخول الإدارة + قائمة الجوال) */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleCopyLink}
+                title="نسخ رابط المنصة"
+                className="p-2.5 rounded-xl bg-rose-50/80 hover:bg-rose-100 text-rose-700 border border-rose-200/60 transition"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
+
+              <button
+                onClick={() => setActiveTab('admin')}
+                className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition ${
+                  activeTab === 'admin'
+                    ? 'bg-stone-800 text-amber-200 border-stone-700'
+                    : 'bg-[#FAF8F5] hover:bg-amber-50 text-stone-700 border-amber-300/60'
+                }`}
+              >
+                {isAdminAuthenticated ? <Unlock className="w-3.5 h-3.5 text-emerald-500" /> : <Lock className="w-3.5 h-3.5 text-amber-600" />}
+                <span className="hidden sm:inline">لوحة الإدارة</span>
+              </button>
+
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-2.5 rounded-xl bg-purple-50 text-purple-800 border border-purple-200/60"
+                aria-label="القائمة"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* القائمة المنسدلة للجوال والتابلت */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white border-t border-rose-100 px-4 py-3 space-y-1.5 shadow-lg">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    setActiveTab(item.id);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`w-full px-4 py-3 rounded-xl text-sm font-bold flex items-center gap-3 ${
+                    isActive
+                      ? 'bg-gradient-to-l from-rose-100 to-purple-100 text-rose-900'
+                      : 'text-stone-600 hover:bg-stone-50'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 text-amber-600" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </header>
+
+      {/* ==================================================================== */}
+      {/* المحتوى المتغير حسب الصفحة المختارة */}
+      {/* ==================================================================== */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+
+        {/* ================================================================== */}
+        {/* 1. الصفحة الرئيسية (HOME) */}
+        {/* ================================================================== */}
+        {activeTab === 'home' && (
+          <div className="space-y-10">
+            {/* البانر الترحيبي الهادئ مع لمسة ثلاثية الأبعاد ناعمة */}
+            <section className="relative overflow-hidden rounded-3xl bg-gradient-to-bl from-[#FADADD]/65 via-[#E6E6FA]/65 to-[#F5F5DC]/85 border border-[#D4AF37]/30 p-6 sm:p-10 md:p-12 shadow-sm">
+              {/* زخارف دائرية ناعمة في الخلفية */}
+              <div className="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-white/40 blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-20 -right-10 w-72 h-72 rounded-full bg-rose-200/30 blur-2xl pointer-events-none" />
+
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-8 space-y-5">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-amber-300/60 text-xs sm:text-sm font-bold text-[#7A495C] shadow-2xs">
+                    <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+                    <span>{platformData.settings.welcomeHeadline}</span>
+                  </div>
+
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-800 leading-tight">
+                    {platformData.settings.platformName}{' '}
+                    <span className="block sm:inline text-xl sm:text-2xl font-serif-ar text-[#8E4A65] mt-1">
+                      | {platformData.settings.slogan}
+                    </span>
+                  </h2>
+
+                  <p className="text-base sm:text-lg text-stone-700 leading-relaxed max-w-2xl bg-white/60 p-4 rounded-2xl border border-white/80">
+                    «{platformData.settings.welcomeMessage}»
+                  </p>
+
+                  {/* أزرار الإجراء الرئيسية وعداد الأسابيع */}
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <button
+                      onClick={() => {
+                        setSelectedWeekId(currentLatestWeek.id);
+                        setActiveTab('week');
+                      }}
+                      className="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-[#9D5C63] to-[#7B5E8B] hover:opacity-95 text-white font-bold text-base shadow-lg shadow-rose-200/60 flex items-center gap-2.5 transition transform hover:-translate-y-0.5"
+                    >
+                      <Coffee className="w-5 h-5 text-amber-200" />
+                      <span>ابدئي استراحتكِ الآن</span>
+                    </button>
+
+                    <button
+                      onClick={() => setActiveTab('challenges')}
+                      className="px-6 py-3.5 rounded-2xl bg-white/90 hover:bg-white text-stone-800 font-bold text-sm border border-[#D4AF37]/50 flex items-center gap-2 transition"
+                    >
+                      <Trophy className="w-4 h-4 text-amber-600" />
+                      <span>تحدي الأسبوع</span>
+                    </button>
+
+                    <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/80 border border-purple-200/70">
+                      <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-extrabold text-base">
+                        {publishedWeeks.length}
+                      </div>
+                      <div className="text-xs">
+                        <p className="font-bold text-stone-800">الأسابيع المنشورة</p>
+                        <p className="text-stone-500">محتوى متجدد أسبوعياً</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* بطاقة استراحة هذا الأسبوع البارزة + رسم SVG ثلاثي الأبعاد ناعم */}
+                <div className="lg:col-span-4">
+                  <div className="card-soft rounded-3xl p-6 relative overflow-hidden border-2 border-[#D4AF37]/40">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-extrabold border border-amber-300/60">
+                        ✨ استراحة هذا الأسبوع
+                      </span>
+                      <span className="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">
+                        {currentLatestWeek?.dateLabel}
+                      </span>
+                    </div>
+
+                    {/* أيقونة فنجان قهوة وكتاب بتصميم SVG ناعم */}
+                    <div className="my-3 flex justify-center animate-float">
+                      <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="54" fill="url(#paint0_radial)" />
+                        <path d="M34 54H78V72C78 84.1503 68.1503 94 56 94C43.8497 94 34 84.1503 34 72V54Z" fill="#FFFDF9" stroke="#D4AF37" strokeWidth="2.5"/>
+                        <path d="M78 59H85C89.4183 59 93 62.5817 93 67C93 71.4183 89.4183 75 85 75H78" stroke="#D4AF37" strokeWidth="2.5" strokeLinecap="round"/>
+                        <ellipse cx="56" cy="54" rx="22" ry="5" fill="#E8C5C8"/>
+                        <path d="M47 42C47 37 51 35 51 30" stroke="#9D5C63" strokeWidth="2.2" strokeLinecap="round"/>
+                        <path d="M56 40C56 35 60 33 60 28" stroke="#D4AF37" strokeWidth="2.2" strokeLinecap="round"/>
+                        <path d="M65 42C65 37 69 35 69 30" stroke="#7B5E8B" strokeWidth="2.2" strokeLinecap="round"/>
+                        <path d="M26 96H88" stroke="#C5A059" strokeWidth="3" strokeLinecap="round"/>
+                        <defs>
+                          <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 60) rotate(90) scale(54)">
+                            <stop stopColor="#FADADD" stopOpacity="0.6"/>
+                            <stop offset="1" stopColor="#E6E6FA" stopOpacity="0.2"/>
+                          </radialGradient>
+                     
